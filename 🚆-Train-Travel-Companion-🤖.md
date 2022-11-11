@@ -1,3 +1,5 @@
+# 🚆 Train Travel Companion 🤖
+
 # 📑 About:
 The Train Travel Companion is a chatbot which provides you with information to about your train, gives you live updates on your train journey  and answers questions.
 
