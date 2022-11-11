@@ -5,7 +5,8 @@
 The Train Travel Companion is a chatbot which provides you with information to about your train, gives you live updates on your train journey  and answers questions.
 
 ## How does it work?
-The chatbot uses the public [bahn.expert](https://docs.bahn.expert/) API to get live data about trains.
+The chatbot is built using the [Rasa](https://rasa.com/) framework.<br/>
+To get live data about the trains, the backend makes requests to the public [bahn.expert](https://docs.bahn.expert/) API.
 
 ## Who is it for?
 For Lorem Ipsum sit dolorem est.
