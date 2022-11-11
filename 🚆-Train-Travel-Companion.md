@@ -18,7 +18,7 @@ The chatbot uses the public [bahn.expert](https://docs.bahn.expert/) API to get 
 
 # 🦾 Abilities:
 
-## 📡 Intents:
+## Intents:
 | intent | description |
 | :------------- |:------------- |
 | find_train | Extracts the train number and requests data about it from the API | 
