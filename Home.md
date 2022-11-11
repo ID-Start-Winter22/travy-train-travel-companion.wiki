@@ -7,7 +7,7 @@ The chatbot uses the public [bahn.expert](https://docs.bahn.expert/) API to get 
 
 ---
 
-## 👨‍👨‍👧 Team:
+# 👨‍👨‍👧 Team:
 | name | email |
 | :------------- |:------------- |
 | Lynn Starke | lstarke@hm.edu | 
@@ -15,6 +15,8 @@ The chatbot uses the public [bahn.expert](https://docs.bahn.expert/) API to get 
 | Theodor Peifer | theodor.peifer@hm.edu |
 
 ---
+
+# 🦾 Abilities:
 
 ## 📡 Intents:
 | intent | description |
