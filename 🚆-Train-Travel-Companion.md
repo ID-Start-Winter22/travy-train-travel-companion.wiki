@@ -1,13 +1,13 @@
 <!-- # 🚆 Train Travel Companion 🤖 -->
 
 # 📑 About:
-## 1. Description:
+### 👨‍👨‍👧 Description:
 The Train Travel Companion is a chatbot which provides you with information to about your train, gives you live updates on your train journey  and answers questions.
 
-## 2. How does it work?
+### 👨‍👨‍👧 How does it work?
 The chatbot uses the public [bahn.expert](https://docs.bahn.expert/) API to get live data about trains.
 
-## 3. Who is it for?
+### 👨‍👨‍👧 Who is it for?
 For Lorem Ipsum sit dolorem est.
 
 ---
