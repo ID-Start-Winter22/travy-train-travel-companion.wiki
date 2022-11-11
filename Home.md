@@ -31,5 +31,3 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 | get_platform | Requests the platform number from the API |
 | get_times | Requests the arrival, departure and delay from the API |
 | get_platform_plan | Gets an image of the platform plan of the arrival/departure station |
-
-<html>https://github.com/ID-Start-Winter22/chat-team-11/blob/develop/rasa/graph.html</html>
