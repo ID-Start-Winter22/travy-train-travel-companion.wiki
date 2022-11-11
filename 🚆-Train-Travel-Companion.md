@@ -11,6 +11,8 @@ To get live data about the trains, the backend makes requests to the public [bah
 ## Who is it for?
 For Lorem Ipsum sit dolorem est.
 
+[link](./LISENCE)
+
 ---
 
 # 👨‍👨‍👧 Team:
