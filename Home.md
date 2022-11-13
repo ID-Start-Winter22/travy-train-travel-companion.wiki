@@ -1,7 +1,7 @@
 <!-- # 🚆 Train Travel Companion 🤖 -->
 
 # 📑 About
-### Description:
+### Description
 The Train Travel Companion is a chatbot which provides you with information to about your train, gives you live updates on your train journey  and answers questions.
 
 ### How does it work?
@@ -24,7 +24,7 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 
 # 🦾 Abilities
 
-### Intents:
+### Intents
 | intent | description |
 | :------------- |:------------- |
 | find_train | Extracts the train number and requests data about it from the API | 
