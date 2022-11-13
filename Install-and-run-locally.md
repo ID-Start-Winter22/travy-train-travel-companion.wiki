@@ -1,4 +1,4 @@
-# ⬇️ Installation:
+# ⬇️ Installation
 
 ### 1. installing the repository:
 ```
@@ -20,7 +20,7 @@ pip install -r requirements.txt
 
 ---
 
-# 🤖 Running the chatbot backend:
+# 🤖 Running the chatbot backend
 
 ### 1. navigate to the [rasa](./rasa) folder:
 ```
@@ -38,7 +38,7 @@ rasa run actions
 
 ---
 
-# 🚆 Running the train API monitoring server:
+# 🚆 Running the train API monitoring server
 ### 1. navigate into the [train-monitoring](./train-monitoring] folder:
 ```
 cd train-monitoring/
@@ -49,7 +49,7 @@ cd train-monitoring/
 
 ---
 
-# 💬 Running the chat frontend (temporary):
+# 💬 Running the chat frontend (temporary)
 ### 1. navigate into the [frontend](./frontend) folder:
 ```
 cd frontend/
