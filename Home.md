@@ -1,14 +1,14 @@
 <!-- # 🚆 Train Travel Companion 🤖 -->
 
 # 📑 About:
-## Description:
+### Description:
 The Train Travel Companion is a chatbot which provides you with information to about your train, gives you live updates on your train journey  and answers questions.
 
-## How does it work?
+### How does it work?
 The chatbot is built using the [Rasa](https://rasa.com/) framework.<br/>
 To get live data about the trains, the backend makes requests to the public [bahn.expert](https://docs.bahn.expert/) API.
 
-## Who is it for?
+### Who is it for?
 Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
 
 ---
@@ -24,7 +24,7 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 
 # 🦾 Abilities:
 
-## Intents:
+### Intents:
 | intent | description |
 | :------------- |:------------- |
 | find_train | Extracts the train number and requests data about it from the API | 
