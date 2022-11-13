@@ -1,18 +1,18 @@
 # ⬇️ Installation:
 
-## 1. installing the repository:
+### 1. installing the repository:
 ```
-git clone https://...com
+git clone git@github.com:ID-Start-Winter22/chat-team-11.git
 ```
 navigate into the folder:
 ```
 cd chat-team-11
 ```
 
-## 2. installing the [rasa]() framework:
+### 2. installing the [rasa]() framework:
 To install rasa follow [these]() steps.
 
-## 3. installing Python dependencies:
+### 3. installing Python dependencies:
 ```
 pip install -r requirements.txt
 ```
@@ -22,22 +22,43 @@ pip install -r requirements.txt
 
 # 🤖 Running the chatbot backend:
 
-## 1. navigate to the [rasa] folder:
+### 1. navigate to the [rasa](./rasa) folder:
 ```
 cd rasa/
 ```
 
-## 2. run the rasa server:
+### 2. run the rasa server:
 ```
 rasa run --cors "*" --enable-api
 ```
-## 3. run the rasa action server:
+### 3. run the rasa action server:
 ```
 rasa run actions
 ```
 
-# Running the train API monitoring server:
+---
 
-## 3. run the train API client monitor:
+# 🚆 Running the train API monitoring server:
+### 1. navigate into the [train-monitoring](./train-monitoring] folder:
 ```
-cd 
+cd train-monitoring/
+```
+
+### 2. run server:
+##### not implemented yet
+
+---
+
+# 💬 Running the chat frontend (temporary):
+### 1. navigate into the [frontend](./frontend) folder:
+```
+cd frontend/
+```
+
+### 2. start the webserver:
+
+```
+python -m http.server
+```
+The frontend is running on http://localhost:8000.
+
