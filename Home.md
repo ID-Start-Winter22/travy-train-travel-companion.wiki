@@ -1,6 +1,6 @@
 <!-- # 🚆 Train Travel Companion 🤖 -->
 
-# 📑 About:
+# 📑 About
 ### Description:
 The Train Travel Companion is a chatbot which provides you with information to about your train, gives you live updates on your train journey  and answers questions.
 
@@ -13,7 +13,7 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 
 ---
 
-# 👨‍👨‍👧 Team:
+# 👨‍👨‍👧 Team
 | name | email |
 | :------------- |:------------- |
 | Lynn Starke | lstarke@hm.edu | 
@@ -22,7 +22,7 @@ Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod 
 
 ---
 
-# 🦾 Abilities:
+# 🦾 Abilities
 
 ### Intents:
 | intent | description |
