@@ -1,1 +1,0 @@
-![gif](https://www.streamar.com.br/img/premium/code.gif)
