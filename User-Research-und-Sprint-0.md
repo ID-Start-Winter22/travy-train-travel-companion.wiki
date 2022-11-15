@@ -1,6 +1,6 @@
 # Design:
 
-## 1. User Research: Planung, Durchführung von 3-6 Interviews mit Nutzer:innen, die relevant für Euer Thema sind. 
+1. User Research: Planung, Durchführung von 3-6 Interviews mit Nutzer:innen, die relevant für Euer Thema sind. 
 - Stakeholder Map und Übersicht über Interviewpartner:innen 
 - Interviewleitfaden mit Fragesammlung
 - Kurze Zusammenfassung der Ergebnisse (Synthese: Eure wichtigsten Erkenntnisse aus den Interviews und gefundene Nutzer:innenbedürfnisse)
@@ -16,8 +16,8 @@
 
 # Informatik und Implementierung:
 
-## Implementieren Sie einen ersten eigenen Chatbot als Team mit dem Framework [Rasa](https://rasa.com/docs/rasa/). 
+1. Implementieren Sie einen ersten eigenen Chatbot als Team mit dem Framework [Rasa](https://rasa.com/docs/rasa/). 
 - Lernen Sie bei der Implementierung Rasa als Technologie besser kennen. Dieser Chatbot soll vergleichbar einfach wie der '[einfacherChatbot](https://github.com/ID-Start-Winter22/einfacherChatbot)' sein aber schon zu Ihrer Projektidee passen. Pushen Sie den Chatbot Ordner in Ihr GitHub Repository.
 
-## Planen Sie die Implementierung Ihrer Projektidee für Sprint 1 und darüber hinaus. 
+2. Planen Sie die Implementierung Ihrer Projektidee für Sprint 1 und darüber hinaus. 
 - Sammeln Sie Issues in Ihrem GitHub Repository. Issues sind kleine Aufgaben, die von einzelnen Teammitgliedern übernommen werden können und die helfen Aufgaben im Team sinnvoll zu verteilen. Diese Sammlung ist eine Vorbereitung auf den 1. Sprint.
