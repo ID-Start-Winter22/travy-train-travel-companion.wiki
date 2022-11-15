@@ -1,4 +1,4 @@
-# 🦾 Intents:
+# ❗ Intents:
 | intent | description |
 | :------------- |:------------- |
 | find_train | Extracts the train number and requests data about it from the API | 
