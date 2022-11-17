@@ -1,6 +1,8 @@
 # Design:
 
-1. User Research: Planung, Durchführung von 3-6 Interviews mit Nutzer:innen, die relevant für Euer Thema sind. 
+1. User Research: 
+- Planung, Durchführung von 3-6 Interviews mit Nutzer:innen, die relevant für Euer Thema sind. 
+-- Erledigt
 - Stakeholder Map und Übersicht über Interviewpartner:innen 
 - Interviewleitfaden mit Fragesammlung
 - Kurze Zusammenfassung der Ergebnisse (Synthese: Eure wichtigsten Erkenntnisse aus den Interviews und gefundene Nutzer:innenbedürfnisse)
