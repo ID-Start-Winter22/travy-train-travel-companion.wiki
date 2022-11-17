@@ -6,7 +6,7 @@
 - Stakeholder Map und Übersicht über Interviewpartner:innen
   - Ergänzen wir, sobald alle Interviews durchgeführt wurden.
 - Interviewleitfaden mit Fragesammlung
-  - Wurde am 04.11. zusammen ausgearbeitet.
+  - Wurde am 04.11. zusammen ausgearbeitet. Zu finden auf Miro
 - Kurze Zusammenfassung der Ergebnisse (Synthese: Eure wichtigsten Erkenntnisse aus den Interviews und gefundene Nutzer:innenbedürfnisse)
   - Ergänzen wir, sobald alle Interviews durchgeführt wurden.
 - Beschreibung des konkreten Problems, auf das ihr Euch konzentrieren wollt
