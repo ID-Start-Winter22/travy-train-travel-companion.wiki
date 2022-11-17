@@ -2,13 +2,18 @@
 
 1. User Research: 
 - Planung, Durchführung von 3-6 Interviews mit Nutzer:innen, die relevant für Euer Thema sind.
-- Stakeholder Map und Übersicht über Interviewpartner:innen 
+  - Sollte bis zum 19.11 fertiggestellt sein.
+- Stakeholder Map und Übersicht über Interviewpartner:innen
+  - Ergänzen wir, sobald alle Interviews durchgeführt wurden.
 - Interviewleitfaden mit Fragesammlung
+  - Wurde am 04.11. zusammen ausgearbeitet.
 - Kurze Zusammenfassung der Ergebnisse (Synthese: Eure wichtigsten Erkenntnisse aus den Interviews und gefundene Nutzer:innenbedürfnisse)
-- Beschreibung des konkreten Problems, auf das ihr Euch konzentrieren wollt  
+  - Ergänzen wir, sobald alle Interviews durchgeführt wurden.
+- Beschreibung des konkreten Problems, auf das ihr Euch konzentrieren wollt
+  - Voräufig steht schon ein Problem, kann sich aber noch ändern nachdem wir den User-Research ausgewertet haben.
 
 2. Charakter des Chatbots: 
-- Beschreibt, passend zur Zielgruppe, den Charakter Eures Chatbots. 
+- Beschreibt, passend zur Zielgruppe, den Charakter Eures Chatbots.
 - Gestaltet dazu eine Auswahl an 5-10 Chatbot Icons und wählt davon eines aus (muss nicht final sein, das darf sich im Laufe des Projektes noch verändern, überarbeitet werden). Empfohlenes Tool Illustrator (alternativ Photoshop oder ähnliche). 
 - Entwickelt Namensideen (5-10) und wählt eine davon aus
 
