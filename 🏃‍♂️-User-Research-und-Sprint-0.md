@@ -51,9 +51,10 @@ Link zur Präsentation: https://docs.google.com/presentation/d/1qTbn6eKbJwxvi6kG
 
 # 👨‍💻 Informatik und Implementierung
 
-## 1. Implementieren Sie einen ersten eigenen Chatbot als Team mit dem Framework [Rasa](https://rasa.com/docs/rasa/). 
+## 1. Implementierung des eigenen Chatbots
   
   - Code auf dem main branch
+
   - [Anleitung](https://github.com/ID-Start-Winter22/chat-team-11/wiki/%F0%9F%91%A8%E2%80%8D%F0%9F%92%BB-Install-and-run) zur Installation
   - Intents:
     | Intent | Beschreibung | Beispiel
@@ -65,7 +66,7 @@ Link zur Präsentation: https://docs.google.com/presentation/d/1qTbn6eKbJwxvi6kG
     | ask_mood | Nutzer frägt den Bot wie es ihm geht. | "Wie geht's?" |
     | get_help | Nutzer möchte wissen wie er/sie den Bot bedient. | "WIe funktionierst du?" |
 
-## 2. Planen Sie die Implementierung Ihrer Projektidee für Sprint 1 und darüber hinaus. 
+## 2. Planung von Sprint 1
 
 - Issues für Sprint 1:
   [Issues](https://github.com/ID-Start-Winter22/chat-team-11/issues) auf unserer GitHub Repository
