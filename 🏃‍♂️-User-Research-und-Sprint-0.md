@@ -1,34 +1,62 @@
 # 🎨 Design
 
+Link zur Präsentation: https://docs.google.com/presentation/d/1qTbn6eKbJwxvi6kGCotef_AL1MmXroBnxhl36S9usiM/edit?usp=sharing
+
 1. User Research
 - Planung, Durchführung von 3-6 Interviews mit Nutzer:innen, die relevant für Euer Thema sind.
-  - Sollte bis zum 19.11 fertiggestellt sein.
-- Stakeholder Map und Übersicht über Interviewpartner:innen
-  - Ergänzen wir, sobald alle Interviews durchgeführt wurden.
-- Interviewleitfaden mit Fragesammlung
-  - Wurde am 04.11. zusammen ausgearbeitet. Zu finden auf Miro
-- Kurze Zusammenfassung der Ergebnisse (Synthese: Eure wichtigsten Erkenntnisse aus den Interviews und gefundene Nutzer:innenbedürfnisse)
-  - Ergänzen wir, sobald alle Interviews durchgeführt wurden.
-- Beschreibung des konkreten Problems, auf das ihr Euch konzentrieren wollt
-  - Voräufig steht schon ein Problem, kann sich aber noch ändern nachdem wir den User-Research ausgewertet haben.
+  - 5 Interviews:
+    | Alter | Typ | 
+    | :------------- |:------------- |
+    | 20 | Vielfahrer | 
+    | 19 | Wenigfahrer |
+    | 20 | Gelegenheitsfahrer |
+    | 26 | Wenigfahrer |
+    | 54 | Pendler |
+  - [Leitfaden](https://docs.google.com/presentation/d/1qTbn6eKbJwxvi6kGCotef_AL1MmXroBnxhl36S9usiM/edit#slide=id.g194c3970a79_2_52) in der Präsentation
 
+- Stakeholder Map und Übersicht über Interviewpartner:innen
+  - [Map](https://miro.com/app/board/uXjVPKMy1zU=/?moveToWidget=3458764536840255295&cot=14) auf Miro
+  - [Map](https://docs.google.com/presentation/d/1qTbn6eKbJwxvi6kGCotef_AL1MmXroBnxhl36S9usiM/edit#slide=id.g194c3970a79_1_37) in der Presentation
+- Kurze Zusammenfassung der Ergebnisse (Synthese: Eure wichtigsten Erkenntnisse aus den Interviews und gefundene Nutzer:innenbedürfnisse)
+  - [Ergebnisse](https://miro.com/app/board/uXjVPKMy1zU=/?moveToWidget=3458764537845523244&cot=14) auf Miro
+  - Themen: Zugreiseänderungen, Navigation, Question Answering, Zusatzinformationen
+  - Pains: Zugverspätungen, Informationsmangel, Organisationsmangel, Umständliche Benutzung Apps
+  - Gains: Informationsorganisation, Informationsversorgung, Informationsselektion
+  - Überraschendes: relativ hohe Akzeptanz von Chatbots, jüngere Leute kaufen TIckets am Automaten, viel Stress bei Zugfahrten
+- Beschreibung des konkreten Problems, auf das ihr Euch konzentrieren wollt
+  > Wir können wir mit einem Chatbot Reisenden die Zugfahrt erleichtern?
+  
 2. Charakter des Chatbots
 - Beschreibt, passend zur Zielgruppe, den Charakter Eures Chatbots.
-  - spätestens bis zum 24.11 zu erledigen
-- Gestaltet dazu eine Auswahl an 5-10 Chatbot Icons und wählt davon eines aus (muss nicht final sein, das darf sich im Laufe des Projektes noch verändern, überarbeitet werden). Empfohlenes Tool Illustrator (alternativ Photoshop oder ähnliche).
-  - Es gibt schon viele Ideen, wir haben uns noch nicht auf eine geeinigt
+  - Zielgruppe: Junge Erwachsene, die Viel- oder Wenigfahrer sind.
+- Gestaltet dazu eine Auswahl an 5-10 Chatbot Icons und wählt davon eines aus.
+  - [unser Chatbot Icons](https://docs.google.com/presentation/d/1qTbn6eKbJwxvi6kGCotef_AL1MmXroBnxhl36S9usiM/edit#slide=id.g194c3970a79_2_69) auf der Präsentation
 - Entwickelt Namensideen (5-10) und wählt eine davon aus
-  - Noch zu erledigen. Machen wir höchstwahrscheinlich am 18.11
+  - Ideen: _Train Travel Companion_, _Trainy_, _Train Buddy_, _Train Pal_, _Loco_
+  - Gewinner: _Train Travel Companion_
 
 3. Verhalten des Chatbots
-- Erstellt ein Storyboard zu Eurem Thema, dass Situationen darstellt, wie sich Euer Chatbot verhalten könnte. Zeichnet ein Storyboard von Hand, auf Miro oder verwendet ein Tool Eurer Wahl (z.B. [StoryboardThat.com](https://www.storyboardthat.com/)).
-  - Bis spätestens 24.11!!
+- Erstellt ein Storyboard zu Eurem Thema, dass Situationen darstellt, wie sich Euer Chatbot verhalten könnte..
+  - [Storyboard 1](https://docs.google.com/presentation/d/1qTbn6eKbJwxvi6kGCotef_AL1MmXroBnxhl36S9usiM/edit#slide=id.g194c3970a79_2_79) auf der Präsentation
+  - [Storyboard 2](https://docs.google.com/presentation/d/1qTbn6eKbJwxvi6kGCotef_AL1MmXroBnxhl36S9usiM/edit#slide=id.g19817f19a13_1_0) auf der Präsentation
 
 # 👨‍💻 Informatik und Implementierung
 
 1. Implementieren Sie einen ersten eigenen Chatbot als Team mit dem Framework [Rasa](https://rasa.com/docs/rasa/). 
-- Lernen Sie bei der Implementierung Rasa als Technologie besser kennen. Dieser Chatbot soll vergleichbar einfach wie der '[einfacherChatbot](https://github.com/ID-Start-Winter22/einfacherChatbot)' sein aber schon zu Ihrer Projektidee passen. Pushen Sie den Chatbot Ordner in Ihr GitHub Repository.
-  - Erste Grundfunktionen stehen, Die Issues sollten noch abgearbeitet werden, und nachdem ein Charakter definiert Gesprächsverläufe in dem Charakter eingebaut werden.
+- Intents:
+  | intent | explanation | example
+  | :------------- | :------------- | :------------- |
+  | give_train_id | Nutzer sagt dem Bot welchen Zug er/sie nehmen wird. | "Ich nehme den ICE621" |
+  | get_train_id | Nutzer will an seine Zug ID erinnert werden. | "Wie heißt mein Zug?" |
+  | check_status | Nutzer überprüft ob der Bot läuft mittel dem "Ping Pong" check (für Debugging). | "Ping" |
+  | greet | Nutzer grüßt den Bot. | "Hallo!" |
+  | ask_mood | Nutzer frägt den Bot wie es ihm geht. | "Wie geht's?" |
+  | get_help | Nutzer möchte wissen wie er den Bot bedient. | "WIe funktionierst du?" |
 
 2. Planen Sie die Implementierung Ihrer Projektidee für Sprint 1 und darüber hinaus. 
-- Sammeln Sie Issues in Ihrem GitHub Repository. Issues sind kleine Aufgaben, die von einzelnen Teammitgliedern übernommen werden können und die helfen Aufgaben im Team sinnvoll zu verteilen. Diese Sammlung ist eine Vorbereitung auf den 1. Sprint.
+- [Issues](https://github.com/ID-Start-Winter22/chat-team-11/issues) für Sprint 1
+- geplante Themen:
+  - Train Monitoring System (checkt ob sich Zugdaten von Chatbotnutzern ändern
+  - Nutzung des Chatbots via WhatsApp durch Twilio
+  - Antworten verfeinern
+  - besserer Conversation Flow
