@@ -51,7 +51,7 @@ Link zur Präsentation: https://docs.google.com/presentation/d/1qTbn6eKbJwxvi6kG
   | check_status | Nutzer überprüft ob der Bot läuft mittel dem "Ping Pong" check (für Debugging). | "Ping" |
   | greet | Nutzer grüßt den Bot. | "Hallo!" |
   | ask_mood | Nutzer frägt den Bot wie es ihm geht. | "Wie geht's?" |
-  | get_help | Nutzer möchte wissen wie er den Bot bedient. | "WIe funktionierst du?" |
+  | get_help | Nutzer möchte wissen wie er/sie den Bot bedient. | "WIe funktionierst du?" |
 
 2. Planen Sie die Implementierung Ihrer Projektidee für Sprint 1 und darüber hinaus. 
 - [Issues](https://github.com/ID-Start-Winter22/chat-team-11/issues) für Sprint 1
