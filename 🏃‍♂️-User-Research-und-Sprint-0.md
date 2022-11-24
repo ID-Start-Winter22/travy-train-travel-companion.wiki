@@ -2,6 +2,8 @@
 
 Link zur Präsentation: https://docs.google.com/presentation/d/1qTbn6eKbJwxvi6kGCotef_AL1MmXroBnxhl36S9usiM/edit?usp=sharing
 
+PDF: https://storage.googleapis.com/cma5.de/data/train_travel_companion_sprint0.pdf
+
 ## 1. User Research
 - Planung, Durchführung von 3-6 Interviews mit Nutzer:innen, die relevant für Euer Thema sind:
   - 5 Interviews:
