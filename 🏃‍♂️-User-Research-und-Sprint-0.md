@@ -22,7 +22,7 @@ Link zur Präsentation: https://docs.google.com/presentation/d/1qTbn6eKbJwxvi6kG
   - Themen: Zugreiseänderungen, Navigation, Question Answering, Zusatzinformationen
   - Pains: Zugverspätungen, Informationsmangel, Organisationsmangel, Umständliche Benutzung Apps
   - Gains: Informationsorganisation, Informationsversorgung, Informationsselektion
-  - Überraschendes: relativ hohe Akzeptanz von Chatbots, jüngere Leute kaufen TIckets am Automaten, viel Stress bei Zugfahrten
+  - Überraschendes: relativ hohe Akzeptanz von Chatbots, jüngere Leute kaufen Tickets am Automaten, viel Stress bei Zugfahrten
 - Beschreibung des konkreten Problems, auf das ihr Euch konzentrieren wollt
   > Wir können wir mit einem Chatbot Reisenden die Zugfahrt erleichtern?
   
