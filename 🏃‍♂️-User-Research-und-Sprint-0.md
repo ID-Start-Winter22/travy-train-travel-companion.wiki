@@ -66,4 +66,4 @@ Link zur Präsentation: https://docs.google.com/presentation/d/1qTbn6eKbJwxvi6kG
   - besserer Conversation Flow
   - System Diagramm:
 
-  [system_diagramm](https://storage.googleapis.com/cma5.de/images/program_architecture.jpeg)
+![system_diagram](https://storage.googleapis.com/cma5.de/images/program_architecture.jpeg)
