@@ -60,3 +60,6 @@ Link zur Präsentation: https://docs.google.com/presentation/d/1qTbn6eKbJwxvi6kG
   - Nutzung des Chatbots via WhatsApp durch Twilio
   - Antworten verfeinern
   - besserer Conversation Flow
+  - System Diagramm:
+
+  ![system_diagramm](TODO: add link)
