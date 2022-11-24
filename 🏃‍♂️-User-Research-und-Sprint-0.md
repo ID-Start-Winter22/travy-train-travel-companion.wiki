@@ -76,5 +76,4 @@ Link zur Präsentation: https://docs.google.com/presentation/d/1qTbn6eKbJwxvi6kG
   - Antworten verfeinern
   - besserer Conversation Flow
   - System Diagramm:
-
-<img src="https://storage.googleapis.com/cma5.de/images/program_architecture.jpeg" alt="drawing" style="height: 250px;"/>
+    ![system_diagram](https://storage.googleapis.com/cma5.de/images/program_architecture.jpeg)
