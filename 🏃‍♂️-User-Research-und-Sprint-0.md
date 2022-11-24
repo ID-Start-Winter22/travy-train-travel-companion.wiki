@@ -3,7 +3,7 @@
 Link zur Präsentation: https://docs.google.com/presentation/d/1qTbn6eKbJwxvi6kGCotef_AL1MmXroBnxhl36S9usiM/edit?usp=sharing
 
 ## 1. User Research
-- #### Planung, Durchführung von 3-6 Interviews mit Nutzer:innen, die relevant für Euer Thema sind:
+- Planung, Durchführung von 3-6 Interviews mit Nutzer:innen, die relevant für Euer Thema sind:
   - 5 Interviews:
     | Alter | Typ | 
     | :------------- |:------------- |
