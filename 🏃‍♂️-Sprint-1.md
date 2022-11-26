@@ -2,7 +2,7 @@
 
 - Issue [Save initial train data](https://github.com/ID-Start-Winter22/chat-team-11/issues/5):
   - **Problem:** Wenn ein Nutzer dem Chatbot seinen Zug mitteilt, müssen die Zugdaten zusammen mit der conversation-id gespeichert werden.
-  - Lösung:
+  - **Lösung:**
     Die Zugdaten werden mit der conversation-id geindext und so im JSON Format abgespeichert. 
     Funktion um JSON Daten abzuspeichern:
     ```python
@@ -20,26 +20,26 @@
     Aufarbeitung und Abspeicherung der Daten im Code: [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/d2fd50dd29ac5995f41a20046074060406880801/rasa/actions/actions.py#L83)
 
 - Issue [Fix Time Output](https://github.com/ID-Start-Winter22/chat-team-11/issues/11):
-  - Problem: Die Zug Abfahrts-/Ankunftszeiten der API response sind im Format ``2022-11-26T19:35:00.000Z`` und damit nicht sehr leserlich. Die Zeiten sind außerdem um eine Stunde hinterher (z.B. 14:30 statt 15:30)
-  - Lösung: noch keine
+  - **Problem:** Die Zug Abfahrts-/Ankunftszeiten der API response sind im Format ``2022-11-26T19:35:00.000Z`` und damit nicht sehr leserlich. Die Zeiten sind außerdem um eine Stunde hinterher (z.B. 14:30 statt 15:30)
+  - **Lösung:** noch keine
    
 
 - Issue [Add bot answer if he doesn't understand the user message](https://github.com/ID-Start-Winter22/chat-team-11/issues/15):
-  - Problem: Wenn ein Nutzer eine unsinnige Nachricht schreibt antwortet der Chatbot trotzdem mit einer der festgelegten Antworten, obwohl er dem Nutzer mitteilen sollte, dass er die Nachricht nicht verstanden hat.
-  - Lösung: noch keine
+  - **Problem:** Wenn ein Nutzer eine unsinnige Nachricht schreibt antwortet der Chatbot trotzdem mit einer der festgelegten Antworten, obwohl er dem Nutzer mitteilen sollte, dass er die Nachricht nicht verstanden hat.
+  - **Lösung:** noch keine
 
 - Issue [Fix train search for all train types](https://github.com/ID-Start-Winter22/chat-team-11/issues/13):
-  - Problem: Für manche Zugarten (z.B. RB) gibt die API entweder gar nichts, Busse mit ähnlichen IDs oder Züge in anderen Ländern zurück.
-  - Lösung: noch keine
+  - **Problem:** Für manche Zugarten (z.B. RB) gibt die API entweder gar nichts, Busse mit ähnlichen IDs oder Züge in anderen Ländern zurück.
+  - **Lösung:** noch keine
 
 - Issue [Begin implementation of the train-monitoring system](https://github.com/ID-Start-Winter22/chat-team-11/issues/12):
-  - Problem: Wir brauchen ein System was alle n Minuten überprüft, ob sich die Zugdaten der Chatbotnutzer geändert haben.
-  - Lösung: noch keine
+  - **Problem:** Wir brauchen ein System was alle n Minuten überprüft, ob sich die Zugdaten der Chatbotnutzer geändert haben.
+  - **Lösung:** noch keine
 
 - Issue [Add intents and answers for small talk](https://github.com/ID-Start-Winter22/chat-team-11/issues/16):
-  - Problem: Der Chatbot muss auf häufige Nachrichten (z.B. "Tschüss", "Danke", "Du bist so toll", ...) antworten können. 
-  - Lösung: noch keine
+  - **Problem:** Der Chatbot muss auf häufige Nachrichten (z.B. "Tschüss", "Danke", "Du bist so toll", ...) antworten können. 
+  - **Lösung:** noch keine
 
 - Issue [Initial implementation of Twilio's WhatsApp API](https://github.com/ID-Start-Winter22/chat-team-11/issues/14):
-  - Problem: Wir müssen herausfinden wie wir den Chatbot mittels Twilio über WhatsApp verfügbar machen können.
-  - Lösung: noch keine
+  - **Problem:** Wir müssen herausfinden wie wir den Chatbot mittels Twilio über WhatsApp verfügbar machen können.
+  - **Lösung:** noch keine
