@@ -11,6 +11,9 @@ To get live data on the trains, the backend makes requests to the public [bahn.e
 ### Who is it for?
 Train Travel Compagnion is for everyone who wants to revieve relevant and concise information about his train rides. We mainly target younger people, who want to avoid long research.
 
+### Project Progress:
+[Link](https://github.com/orgs/ID-Start-Winter22/projects/11) to our issue Kanban board.
+
 ---
 
 # 👨‍👨‍👧 Team
