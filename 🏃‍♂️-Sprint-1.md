@@ -26,7 +26,50 @@
 
 - Issue [Add bot answer if he doesn't understand the user message](https://github.com/ID-Start-Winter22/chat-team-11/issues/15):
   - **Problem:** Wenn ein Nutzer eine unsinnige Nachricht schreibt antwortet der Chatbot trotzdem mit einer der festgelegten Antworten, obwohl er dem Nutzer mitteilen sollte, dass er die Nachricht nicht verstanden hat.
-  - **Lösung:** noch keine
+  - **Lösung:** 
+  Im config.yml müssen die pipeline und die policies angepasst werden. Der threshold des FallbackClassifiers muss auf 0.95 angepasst werden 
+  um falsche Antworten um ein minimum zu veringern. 
+
+  **config.yml**
+  ```python
+  pipeline:
+   - name: WhitespaceTokenizer
+   - name: RegexFeaturizer
+   - name: LexicalSyntacticFeaturizer
+   - name: CountVectorsFeaturizer
+   - name: CountVectorsFeaturizer
+      analyzer: char_wb
+      min_ngram: 1
+      max_ngram: 4
+   - name: DIETClassifier
+      epochs: 100
+      constrain_similarities: true
+   - name: EntitySynonymMapper
+   - name: ResponseSelector
+      epochs: 100
+      constrain_similarities: true
+   - name: FallbackClassifier
+     threshold: 0.95
+
+  policies:
+   - name: RulePolicy
+    core_fallback_threshold: 0.3
+    core_fallback_action_name: "action_default_fallback"
+    enable_fallback_prediction: true
+  ```
+  
+  **rules.yml**
+  ```python
+  - rule: Ask the user to rephrase whenever they send a message with low NLU confidence
+  steps:
+  - intent: nlu_fallback
+  - action: utter_failed
+  ```
+  **domain.yml**
+  ```python
+  utter_failed:
+    - text: "Tut mir leid! Das hab ich leider nicht verstanden."
+  ```
 
 - Issue [Fix train search for all train types](https://github.com/ID-Start-Winter22/chat-team-11/issues/13):
   - **Problem:** Für manche Zugarten (z.B. RB) gibt die API entweder gar nichts, Busse mit ähnlichen IDs oder Züge in anderen Ländern zurück.
