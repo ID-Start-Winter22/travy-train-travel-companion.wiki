@@ -38,7 +38,24 @@
 
 - Issue [Add intents and answers for small talk](https://github.com/ID-Start-Winter22/chat-team-11/issues/16):
   - **Problem:** Der Chatbot muss auf häufige Nachrichten (z.B. "Tschüss", "Danke", "Du bist so toll", ...) antworten können. 
-  - **Lösung:** noch keine
+  - **Lösung:** 
+    Neue Intents für "Tschüss", "Danke", "Du bist toll":
+    ```yml
+    utter_chitchat/say_goodbye:
+    - text: Tschüss, bis zum nächsten Mal! :)
+    - text: Ich hoffe du hattest eine schöne Fahrt und bist bald!
+
+    utter_chitchat/say_thank_you:
+    - text: Gern geschehen!
+    - text: Kein Problem!
+    - text: Mach ich doch gerne!
+    - text: Bitte!
+
+    utter_chitchat/say_you_are_amazing:
+    - text: Danke! Du bist auch super!
+    - text: Danke! Das ist aber nett von dir!
+    - text: Danke, ich weiß ;)
+    ```
 
 - Issue [Initial implementation of Twilio's WhatsApp API](https://github.com/ID-Start-Winter22/chat-team-11/issues/14):
   - **Problem:** Wir müssen herausfinden wie wir den Chatbot mittels Twilio über WhatsApp verfügbar machen können.
