@@ -45,8 +45,10 @@ cd train-monitoring/
 ```
 
 ### 2. run server:
-##### not implemented yet
-
+This has to be implemented as a CRON job.
+Run monitoring (once for development):
+```
+python monitoring.py
 ---
 
 # 💬 Running the chat frontend (temporary)
