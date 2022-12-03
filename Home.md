@@ -1,5 +1,10 @@
 <!-- # 🚆 Train Travel Companion 🤖 -->
 
+<p align="center">
+  <img src="https://github.com/ID-Start-Winter22/chat-team-11/blob/develop/assets/logo.svg" style="width: 100px"/>
+</p>
+
+
 # 📑 About
 ### Description:
 The Train Travel Companion is a chatbot which provides you with information to about your train, gives you live updates on your train journey  and answers questions.
