@@ -1,7 +1,9 @@
 <!-- # 🚆 Train Travel Companion 🤖 -->
 
+<br/>
+
 <p align="center">
-  <img src="https://github.com/ID-Start-Winter22/chat-team-11/blob/develop/assets/logo.svg" style="width: 100px"/>
+  <img src="https://github.com/ID-Start-Winter22/chat-team-11/blob/theodor/assets/logo_banner.svg" width="150px" margin="20px"/>
 </p>
 
 
