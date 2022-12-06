@@ -70,17 +70,21 @@ The frontend is running on http://localhost:8000.
 # 🚀 Deploy the chatbot on a AWS EC2 Instance
 ### 0. Preface
 The Amazon EC2 Instance is configured with 8 GB RAM an 28GB Storage.
-It has 2 open ports for the chatbot and the action server to communicate.
+It has 2 additional open ports for the chatbot and the action server to communicate.
+
 | Port | Function | 
-    | :------------- |:------------- |
-    | 5005 | Rasa Server | 
-    | 5055 | Rasa Action Server |
+| :------------- |:------------- |
+| 5005 | Rasa Server | 
+| 5055 | Rasa Action Server |
 
 You can reach it via SSH, login command:
 ```shell
 ssh -i "AmazonPeterServer.pem" ubuntu@ec2-34-251-35-212.eu-west-1.compute.amazonaws.com
 ```
-Make sure, you are in the same folder as the private key.
+Make sure, you are in the same folder as the private key when logging in.
+
+### 1. Deployment
+To make our lifes easier, we wrote a script that automates the actions necessary to 
 
 
 
