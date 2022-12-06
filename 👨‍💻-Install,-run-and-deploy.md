@@ -71,6 +71,10 @@ The frontend is running on http://localhost:8000.
 ### 0. Preface
 The Amazon EC2 Instance is configured with 8 GB RAM an 28GB Storage.
 It has 2 open ports for the chatbot and the action server to communicate.
+| Port | Function | 
+    | :------------- |:------------- |
+    | 5005 | Rasa Server | 
+    | 5055 | Rasa Action Server |
 
 You can reach it via SSH, login command:
 ```shell
