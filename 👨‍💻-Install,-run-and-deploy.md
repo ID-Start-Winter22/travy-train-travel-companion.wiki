@@ -49,6 +49,8 @@ This has to be implemented as a CRON job.
 Run monitoring (once for development):
 ```
 python monitoring.py
+```
+
 ---
 
 # 💬 Running the chat frontend (temporary)
@@ -64,12 +66,19 @@ python -m http.server
 ```
 The frontend is running on http://localhost:8000.
 
+
 # 🚀 Deploy the chatbot on a AWS EC2 Instance
 ### 0. Preface
 The Amazon EC2 Instance is configured with 8 GB RAM an 28GB Storage.
 It has 2 open ports for the chatbot and the action server to communicate.
-You can reach it via SSH, instructions for this are found here:
-https://eu-west-1.console.aws.amazon.com/ec2/home?region=eu-west-1#ConnectToInstance:instanceId=i-08f13fa5428dd4218
+
+You can reach it via SSH, login command:
+```shell
+ssh -i "AmazonPeterServer.pem" ubuntu@ec2-34-251-35-212.eu-west-1.compute.amazonaws.com
+```
+Make sure, you are in the same folder as the private key.
+
+
 
 
 
