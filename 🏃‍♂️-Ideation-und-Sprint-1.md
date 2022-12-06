@@ -21,7 +21,35 @@
 
 - Issue [Fix Time Output](https://github.com/ID-Start-Winter22/chat-team-11/issues/11):
   - **Problem:** Die Zug Abfahrts-/Ankunftszeiten der API response sind im Format ``2022-11-26T19:35:00.000Z`` und damit nicht sehr leserlich. Die Zeiten sind außerdem um eine Stunde hinterher (z.B. 14:30 statt 15:30)
-  - **Lösung:** noch keine
+  - **Lösung:**
+  ```python
+  from dateutil import parser 
+  from datetime import date, timedelta
+  import locale 
+
+  locale.getlocale()
+  locale.setlocale(locale.LC_TIME, "de_DE.UTF-8")
+ 
+  def prettify_time(time):
+    time = parser.parse(time)
+
+    time_date = time.strftime("%Y-%m-%d")
+    today = date.today()
+    tomorrow = today + timedelta(days=1)
+    date_tomorrow = tomorrow.strftime("%Y-%m-%d")
+    date_today = today.strftime("%Y-%m-%d")
+
+    if time_date == date_today:
+        time_day_and_time = time.strftime("heute (%d.%m.%Y) um %-H:%M Uhr")
+        return time_day_and_time
+    elif time_date == date_tomorrow:
+        time_day_and_time = time.strftime("morgen (%d.%m.%Y) um %-H:%M Uhr")
+        return time_day_and_time
+    else:    
+        time_day_and_time = time.strftime("%A (%d.%m.%Y) um %-H:%M Uhr")
+        return time_day_and_time
+    ```
+
    
 
 - Issue [Add bot answer if he doesn't understand the user message](https://github.com/ID-Start-Winter22/chat-team-11/issues/15):
