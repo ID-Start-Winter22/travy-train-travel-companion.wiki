@@ -68,7 +68,7 @@ The frontend is running on http://localhost:8000.
 
 
 # 🚀 Deploy the chatbot on a AWS EC2 Instance
-### 0. Preface
+### 1. Preface
 The Amazon EC2 Instance is configured with 8 GB RAM an 28GB Storage.
 It has 2 additional open ports for the chatbot and the action server to communicate.
 
@@ -83,7 +83,7 @@ ssh -i "AmazonPeterServer.pem" ubuntu@ec2-34-251-35-212.eu-west-1.compute.amazon
 ```
 Make sure, you are in the same folder as the private key when logging in.
 
-### 1. Deployment
+### 2. Deployment
 To make our lifes easier, we wrote a script located in [scripts](https://github.com/ID-Start-Winter22/chat-team-11/tree/develop/scripts) that automates the actions necessary.
 ```shell 
 source startup.sh 
