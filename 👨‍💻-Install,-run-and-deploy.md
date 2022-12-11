@@ -84,7 +84,20 @@ ssh -i "AmazonPeterServer.pem" ubuntu@ec2-34-251-35-212.eu-west-1.compute.amazon
 Make sure, you are in the same folder as the private key when logging in.
 
 ### 1. Deployment
-To make our lifes easier, we wrote a script that automates the actions necessary to 
+To make our lifes easier, we wrote a script located in [scripts](https://github.com/ID-Start-Winter22/chat-team-11/tree/develop/scripts) that automates the actions necessary.
+```shell 
+source startup.sh 
+# After you start your server, run this to start rasa and the action server. The server will log it's output to ~/chat-team-11/rasa/out.log
+```
+```shell 
+source setup.sh 
+# After pulling the newest changes from develop, run this
+```
+```shell 
+source repair.sh 
+# If index.html and script.js are set to a wrong IP (excluding localhost!) run this to assign them a new one
+```
+
 
 
 
