@@ -186,4 +186,17 @@ Funktion, um den Intent zu triggern:
 
 - Issue [Initial implementation of Twilio's WhatsApp API](https://github.com/ID-Start-Winter22/chat-team-11/issues/14):
   - **Problem:** Wir müssen herausfinden wie wir den Chatbot mittels Twilio über WhatsApp verfügbar machen können.
-  - **Lösung:** noch keine
+  - **Lösung:** Issue wegen Problemen zurückgestellt (zu teuer)
+
+- Issue [Make frontend responsive ](https://github.com/ID-Start-Winter22/chat-team-11/issues/20):
+  - **Problem:** Wir brauchen ein Frontend, in dem unser Chatbot mittels einem Widget für Demos nutzbar ist und welches ansprechend ausschaut.
+  - **Lösung:**
+    Design der Website, Erstellung einer Farbpallette, Einbindung unseres Logos und Reverse-Engineering des Rasa Chat Widgets, um es an unseren Chatbot anzupassen.<br/><br/>
+    Farbpallette:
+     - Main Lila: #5c17e8
+     - Secondary Lila: #8349e0
+     - Status ONLINE Grün: #10de7d
+     - Status OFFLINE Rot: #e93737
+
+    Finales Logo: [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/theodor/assets/logo.svg).<br/>
+    Der Frontend Code ist [hier](https://github.com/ID-Start-Winter22/chat-team-11/tree/develop/frontend) zufinden.
