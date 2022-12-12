@@ -53,7 +53,7 @@ python monitoring.py
 
 ---
 
-# 💬 Running the chat frontend (temporary)
+# 💬 Running the chat frontend
 ### 1. navigate into the [frontend](./frontend) folder:
 ```
 cd frontend/
