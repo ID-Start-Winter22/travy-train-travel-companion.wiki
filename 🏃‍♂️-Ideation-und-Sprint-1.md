@@ -105,7 +105,59 @@
 
 - Issue [Begin implementation of the train-monitoring system](https://github.com/ID-Start-Winter22/chat-team-11/issues/12):
   - **Problem:** Wir brauchen ein System was alle n Minuten überprüft, ob sich die Zugdaten der Chatbotnutzer geändert haben.
-  - **Lösung:** noch keine
+  - **Lösung:**
+  Ansatz: Eine Funktion, welche alle gespeicherten Konversationen durchgeht und die Daten zu den dazugehörigen Zügen nochmal abruft. Die neuen Daten werden mit den bisher gespeicherten verglichen. Falls es Änderungen gibt, schickt der Bot eine Nachricht an den Nutzer, um ihn/sie zu informieren.<br/><br/>
+Funktion zum Vergleich der Zugdaten: [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/5e48e2430a3e23c28dc255030bc44118d6952046/train-monitoring/monitoring.py#L33-L96)<br/><br/>
+Automatische Nachrichten an den Nutzer: Damit der Bot aus eigener Initiative Nachrichten an den Nutzer schreiben kann muss man den ``trigger_intent`` Endpoint nutzen:
+  1. Erstellung eines Intents, welcher getriggert werden kann:``notify_train_data_change``. Dieser Intent kann nicht durch den Nutzer getriggert werden sondern nur durch eine POST Request an ``http://localhost:5005/conversations/{conversation_id}/trigger_intent``. Der Body der Request muss den Namen des Intent spezifizieren und kann Daten mittels Entities mitgeben:
+Funktion, um den Intent zu triggern:
+     ```python
+     def trigger_chatbot_message(conversation_id: str, train_entity_type: str, train_entity_value: str, output_channel: str="latest") -> None:
+         trigger_intent_endpoint = f"http://localhost:5005/conversations/{conversation_id}/trigger_intent?output_channel={output_channel}"
+         body = {
+             "name": "notify_train_data_change",
+             "entities": {
+                 "train_entity_type": train_entity_type,
+                 "train_entity_value": train_entity_value
+             }
+         }
+    
+         res = requests.post(trigger_intent_endpoint, data=json.dumps(body))
+         if res.status_code != 200:
+             logging.error(f"[ERROR] Couldn't notify user with conservation id '{conversation_id}! Error code {res.status_code}, reason: {res.reason}")
+             return -1
+     ```
+  2. Erstellung von zwei Entities um Daten zur Zugänderung zu speichern:
+     ```yml
+     slots:
+       # stores the type of train data that changed (e.g. "platform", "departure_delay", ...)
+       train_entity_type:
+         type: text
+         influence_conversation: true
+         mappings:
+         - type: from_entity
+           entity: train_entity_type
+
+       # stores the value of train data that changed (e.g. "8", "2022-10-11T10:00:00T", ...)
+       train_entity_value:
+         type: text
+         influence_conversation: true
+         mappings:
+         - type: from_entity
+           entity: train_entity_value
+     ```
+     Diese Slots werden durch die POST Request an den ``trigger_intent`` Endpoint mit Entities befüllt und können so durch eine Action ausgelesen werden.
+     Die Entity ``train_entity_type`` besagt, um was für eine Zugänderung es sich handelt (z.B. Gleisänderung oder Verpätung) und die Entity ``train_entity_value`` hält einen dazugehörigen Wert (z.B ``18`` als neuer Gleis oder ``2`` Minuten Verspätung).
+  Möglicher Werte der ``train_entity_type`` Entity: "departure_delay", "arrival_delay", "platform_change", "cancellation".
+  3. Eine Action die ausgeführt weden soll, wenn der Intent getriggert wird:
+     ```yml
+     - rule: Trigger intent for bot initiative.
+       steps:
+       - intent: notify_train_data_change
+       - action: action_train_data_change
+     ```
+     Action Klasse: [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/5e48e2430a3e23c28dc255030bc44118d6952046/rasa/actions/actions.py#L112-L132)
+     Abhängig davon was in der ``train_entity_entity`` stand schickt die Action eine Nachricht an den Nutzer.
 
 - Issue [Add intents and answers for small talk](https://github.com/ID-Start-Winter22/chat-team-11/issues/16):
   - **Problem:** Der Chatbot muss auf häufige Nachrichten (z.B. "Tschüss", "Danke", "Du bist so toll", ...) antworten können. 
