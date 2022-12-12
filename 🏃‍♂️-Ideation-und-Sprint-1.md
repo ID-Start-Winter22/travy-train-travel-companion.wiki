@@ -2,8 +2,6 @@
 
 Link zur Präsentation: ...
 
----
-
 # 📣 Issues:
 
 - Issue [Save initial train data](https://github.com/ID-Start-Winter22/chat-team-11/issues/5):
