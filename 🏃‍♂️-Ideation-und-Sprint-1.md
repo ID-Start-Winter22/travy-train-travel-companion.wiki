@@ -209,8 +209,46 @@ Funktion, um den Intent zu triggern:
   - **Problem:** Unser Chatbot und unsere Website müssen für Demos vom Internet aus nutzbar sein.
   - **Lösung:**
 
-    TODO @Markus
+    Uns wurde eine AWS Zugang zur Verfügung gestellt, auf dem wir eine EC2 Instanz mit 2 virtuellen Kernen, 8GB Arbeitsspeicher und 28GB Festplattenspeicher konfiguriert haben. Zudem wurden folgende Ports geöffnet, um den Rasa Server und den Rasa Action Server betreiben zu können:
 
+    | Port | Function | 
+    | :------------- |:------------- |
+    | 5005 | Rasa Server | 
+    | 5055 | Rasa Action Server |
+
+    Das Frontend ist unter folgender Adresse erreichbar: cma5.de/trainy
+
+    Das Backend ist über SSH erreichbar :
+    ```shell
+    ssh -i "AmazonPeterServer.pem" ubuntu@ec2-34-251-35-212.eu-west-1.compute.amazonaws.com
+    ```
+    Dabei ist es wichtig, das Kommando im Ordner in dem der Private Key "AmazonPeterServer.pem" liegt auszuführen.
+    
+    Dann wird das der Develop Branch auf den Server gecloned:
+    ```bash
+    git clone https://github.com/ID-Start-Winter22/chat-team-11.git
+    git checkout develop
+    ```
+
+    Der Inhalt von chat-team-11/frontend wird in /var/www kopiert und die IP von index.html und scripts.js wird von localhost zu 34.251.35.212 geändert:
+    ```bash
+
+sudo systemctl restart apache2
+    ```
+
+    Nun kann können der Rasa sowie der Action Server gestartet werden und der Bot ist aus dem Internet erreichbar.
+    ```bash
+    cd ~/chat-team-11/rasa
+    conda activate rasaenv
+    rasa train
+    screen -S rasa -d -m rasa run --cors "*" --enable-api --log-file out.log --debug
+    screen -S rasa-actions -d -m rasa run actions
+    ```
+
+
+
+
+    
 - Issue [Make a script, that automatically sets up the server after updating the branch](https://github.com/ID-Start-Winter22/chat-team-11/issues/26):
   - **Problem:** TODO @Markus
   - **Lösung:**
