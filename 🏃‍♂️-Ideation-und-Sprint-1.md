@@ -192,7 +192,7 @@ Funktion, um den Intent zu triggern:
   - **Problem:** Wir müssen herausfinden wie wir den Chatbot mittels Twilio über WhatsApp verfügbar machen können.
   - **Lösung:** Issue wegen Problemen zurückgestellt (zu teuer)
 
-- Issue [Make frontend responsive ](https://github.com/ID-Start-Winter22/chat-team-11/issues/20):
+- Issue [Make frontend responsive](https://github.com/ID-Start-Winter22/chat-team-11/issues/20):
   - **Problem:** Wir brauchen ein Frontend, in dem unser Chatbot mittels einem Widget für Demos nutzbar ist und welches ansprechend ausschaut.
   - **Lösung:**
     Design der Website, Erstellung einer Farbpallette, Einbindung unseres Logos und Reverse-Engineering des Rasa Chat Widgets, um es an unseren Chatbot anzupassen.<br/><br/>
@@ -204,3 +204,21 @@ Funktion, um den Intent zu triggern:
 
     Finales Logo: [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/theodor/assets/logo.svg).<br/>
     Der Frontend Code ist [hier](https://github.com/ID-Start-Winter22/chat-team-11/tree/develop/frontend) zufinden.
+
+- Issue [Make Trainy publically available via Amazon AWS](https://github.com/ID-Start-Winter22/chat-team-11/issues/25):
+  - **Problem:** Unser Chatbot und unsere Website müssen für Demos vom Internet aus nutzbar sein.
+  - **Lösung:**
+
+    TODO @Markus
+
+- Issue [Make a script, that automatically sets up the server after updating the branch](https://github.com/ID-Start-Winter22/chat-team-11/issues/26):
+  - **Problem:** TODO @Markus
+  - **Lösung:**
+
+    TODO @Markus
+
+- Issue [Associate our AWS EC2 Instance with an elastic IP](https://github.com/ID-Start-Winter22/chat-team-11/issues/33):
+  - **Problem:** Die IP unserer AWS EC2 VM darf sich nicht verändern, da die IP im Code benutzt wird.
+  - **Lösung:**
+
+    TODO @Markus
