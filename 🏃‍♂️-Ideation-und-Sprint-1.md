@@ -40,51 +40,55 @@
     date_today = today.strftime("%Y-%m-%d")
 
     if time_date == date_today:
-        time_day_and_time = time.strftime("heute (%d.%m.%Y) um %-H:%M Uhr")
+        time_day_and_time = time.strftime("heute (%d.%m.%Y) um %H:%M Uhr")
         return time_day_and_time
     elif time_date == date_tomorrow:
-        time_day_and_time = time.strftime("morgen (%d.%m.%Y) um %-H:%M Uhr")
+        time_day_and_time = time.strftime("morgen (%d.%m.%Y) um %H:%M Uhr")
         return time_day_and_time
     else:    
-        time_day_and_time = time.strftime("%A (%d.%m.%Y) um %-H:%M Uhr")
+        time_day_and_time = time.strftime("%A (%d.%m.%Y) um %H:%M Uhr")
         return time_day_and_time
     ```
 
-   
-
+- Issue [Implement prettified timeoutput into existing bot answers](https://github.com/ID-Start-Winter22/chat-team-11/issues/32):
+  - **Problem:** Die Funktion ``prettify_time()`` wurde erstellt, muss aber noch in den Bot implementiert werden.
+  - **Lösung:**
+    Implementierung der Funktion überall wo der Bot dem Nutzer Zeiten mitteilt (bisher nur in ``actions.py``):
+    1. in der Action ``ActionStoreTrainData`` in Zeile [53](https://github.com/ID-Start-Winter22/chat-team-11/blob/5e48e2430a3e23c28dc255030bc44118d6952046/rasa/actions/actions.py#L53), [54](https://github.com/ID-Start-Winter22/chat-team-11/blob/5e48e2430a3e23c28dc255030bc44118d6952046/rasa/actions/actions.py#L54), [80](https://github.com/ID-Start-Winter22/chat-team-11/blob/5e48e2430a3e23c28dc255030bc44118d6952046/rasa/actions/actions.py#L80) und [85](https://github.com/ID-Start-Winter22/chat-team-11/blob/5e48e2430a3e23c28dc255030bc44118d6952046/rasa/actions/actions.py#L86)
+    2. und in der Action ``ActionToTrigger`` in Zeile [122](https://github.com/ID-Start-Winter22/chat-team-11/blob/5e48e2430a3e23c28dc255030bc44118d6952046/rasa/actions/actions.py#L122) und [126](https://github.com/ID-Start-Winter22/chat-team-11/blob/5e48e2430a3e23c28dc255030bc44118d6952046/rasa/actions/actions.py#L126)
 - Issue [Add bot answer if he doesn't understand the user message](https://github.com/ID-Start-Winter22/chat-team-11/issues/15):
   - **Problem:** Wenn ein Nutzer eine unsinnige Nachricht schreibt antwortet der Chatbot trotzdem mit einer der festgelegten Antworten, obwohl er dem Nutzer mitteilen sollte, dass er die Nachricht nicht verstanden hat.
   - **Lösung:** 
   Im config.yml müssen die pipeline und die policies angepasst werden. Der threshold des FallbackClassifiers muss auf 0.95 angepasst werden 
   um falsche Antworten um ein minimum zu veringern. 
 
-  **config.yml**
-  ```python
-  pipeline:
-   - name: WhitespaceTokenizer
-   - name: RegexFeaturizer
-   - name: LexicalSyntacticFeaturizer
-   - name: CountVectorsFeaturizer
-   - name: CountVectorsFeaturizer
-      analyzer: char_wb
-      min_ngram: 1
-      max_ngram: 4
-   - name: DIETClassifier
-      epochs: 100
-      constrain_similarities: true
-   - name: EntitySynonymMapper
-   - name: ResponseSelector
-      epochs: 100
-      constrain_similarities: true
-   - name: FallbackClassifier
-     threshold: 0.95
+    **config.yml**
+    ```python
+    pipeline:
+     - name: WhitespaceTokenizer
+     - name: RegexFeaturizer
+     - name: LexicalSyntacticFeaturizer
+     - name: CountVectorsFeaturizer
+     - name: CountVectorsFeaturizer
+       analyzer: char_wb
+       min_ngram: 1
+       max_ngram: 4
+     - name: DIETClassifier
+       epochs: 100
+       constrain_similarities: true
+     - name: EntitySynonymMapper
+     - name: ResponseSelector
+       epochs: 100
+       constrain_similarities: true
+     - name: FallbackClassifier
+       threshold: 0.95
 
-  policies:
-   - name: RulePolicy
-    core_fallback_threshold: 0.3
-    core_fallback_action_name: "action_default_fallback"
-    enable_fallback_prediction: true
-  ```
+    policies:
+     - name: RulePolicy
+      core_fallback_threshold: 0.3
+      core_fallback_action_name: "action_default_fallback"
+      enable_fallback_prediction: true
+    ```
   
   **rules.yml**
   ```python
