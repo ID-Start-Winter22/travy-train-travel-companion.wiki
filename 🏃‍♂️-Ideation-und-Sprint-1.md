@@ -52,7 +52,7 @@ Link zur Präsentation: ...
         else:    
             time_day_and_time = time.strftime("%A (%d.%m.%Y) um %H:%M Uhr")
             return time_day_and_time
-        ```
+    ```
 
 - Issue [Implement prettified timeoutput into existing bot answers](https://github.com/ID-Start-Winter22/chat-team-11/issues/32):
   - **Problem:** Die Funktion ``prettify_time()`` wurde erstellt, muss aber noch in den Bot implementiert werden.
@@ -86,26 +86,20 @@ Link zur Präsentation: ...
        constrain_similarities: true
      - name: FallbackClassifier
        threshold: 0.95
-
-    policies:
-     - name: RulePolicy
-      core_fallback_threshold: 0.3
-      core_fallback_action_name: "action_default_fallback"
-      enable_fallback_prediction: true
     ```
   
-  **rules.yml**
-  ```python
-  - rule: Ask the user to rephrase whenever they send a message with low NLU confidence
-  steps:
-  - intent: nlu_fallback
-  - action: utter_failed
-  ```
-  **domain.yml**
-  ```python
-  utter_failed:
+    **rules.yml**
+    ```python
+    - rule: Ask the user to rephrase whenever they send a message with low NLU confidence
+    steps:
+    - intent: nlu_fallback
+    - action: utter_failed
+    ```
+    **domain.yml**
+    ```python
+    utter_failed:
     - text: "Tut mir leid! Das hab ich leider nicht verstanden."
-  ```
+    ```
 
 - Issue [Fix train search for all train types](https://github.com/ID-Start-Winter22/chat-team-11/issues/13):
   - **Problem:** Für manche Zugarten (z.B. RB) gibt die API entweder gar nichts, Busse mit ähnlichen IDs oder Züge in anderen Ländern zurück.
@@ -191,6 +185,26 @@ Funktion, um den Intent zu triggern:
 - Issue [Initial implementation of Twilio's WhatsApp API](https://github.com/ID-Start-Winter22/chat-team-11/issues/14):
   - **Problem:** Wir müssen herausfinden wie wir den Chatbot mittels Twilio über WhatsApp verfügbar machen können.
   - **Lösung:** Issue wegen Problemen zurückgestellt (zu teuer)
+
+- Issue [Create story for the "how are you" Intent](https://github.com/ID-Start-Winter22/chat-team-11/issues/40):
+  - **Problem:** Der Bot kann bisher auf die Frage "Wie geht's?" nur antworte, soll aber auch eine Rückfrage stellen können und auf die Nutzerantwort reagieren können.
+  - **Lösung:**
+  Erstellung von zwei Storie. Eine für den "good mood" path und eine für den "bad mood" path:
+    ```yml
+    - story: ask good mood
+      steps:
+      - intent: ask_mood
+      - action: utter_mood
+      - intent: answer_good_mood
+      - action: utter_reaction_good_mood
+
+    - story: ask bad mood
+      steps:
+      - intent: ask_mood
+      - action: utter_mood
+      - intent: answer_bad_mood
+      - action: utter_reaction_bad_mood
+    ```
 
 - Issue [Make frontend responsive](https://github.com/ID-Start-Winter22/chat-team-11/issues/20):
   - **Problem:** Wir brauchen ein Frontend, in dem unser Chatbot mittels einem Widget für Demos nutzbar ist und welches ansprechend ausschaut.
