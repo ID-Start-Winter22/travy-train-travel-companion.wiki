@@ -224,19 +224,28 @@ Funktion, um den Intent zu triggern:
     ```
     Dabei ist es wichtig, das Kommando im Ordner in dem der Private Key "AmazonPeterServer.pem" liegt auszuführen.
     
-    Dann wird das der Develop Branch auf den Server gecloned:
+    Dann wird der Develop Branch auf den Server gecloned:
     ```bash
     git clone https://github.com/ID-Start-Winter22/chat-team-11.git
     git checkout develop
     ```
 
-    Der Inhalt von chat-team-11/frontend wird in /var/www kopiert und die IP von index.html und scripts.js wird von localhost zu 34.251.35.212 geändert:
+    Um die Rasa Abhängighkeiten zu installieren und die Server zum ersten Mal zu starten, wird das [provision.sh](https://github.com/ID-Start-Winter22/einfacherChatbot/blob/main/provision.sh) Skript aus dem Beispiel-Chatbot ["einfacherChatbot"](https://github.com/ID-Start-Winter22/einfacherChatbot) von [Michael Eggers](https://github.com/michaeleggers) ausgeführt und die Server-IP übergeben. Falls beim Kopieren der Files Ausführberechtigungen entfernt wurden, müssen diese vorher wieder hinzugefügt werden. Das gilt auch für alle kommenden Skripte, die hier vorgestellt werden.
     ```bash
-
-sudo systemctl restart apache2
+    chmod -x provision.sh 
+    source provision.sh 34.251.35.212
     ```
 
-    Nun kann können der Rasa sowie der Action Server gestartet werden und der Bot ist aus dem Internet erreichbar.
+    Der Inhalt von chat-team-11/frontend wird in /var/www kopiert und die IP von index.html und scripts.js wird von localhost zu 34.251.35.212 geändert. Danach wird der HTML Server neu gestartet:
+    ```bash
+    sudo cp -r * /var/www/html/
+    cd /var/www/html/
+    sudo sed -i -e "s/localhost/34.251.35.212/g" index.html
+    sudo sed -i -e "s/localhost/34.251.35.212/g" scripts.js
+    sudo systemctl restart apache2
+    ```
+
+    Nun kann können der Rasa sowie der Rasa Action Server gestartet werden und der Bot ist aus dem Internet erreichbar.
     ```bash
     cd ~/chat-team-11/rasa
     conda activate rasaenv
@@ -244,9 +253,6 @@ sudo systemctl restart apache2
     screen -S rasa -d -m rasa run --cors "*" --enable-api --log-file out.log --debug
     screen -S rasa-actions -d -m rasa run actions
     ```
-
-
-
 
     
 - Issue [Make a script, that automatically sets up the server after updating the branch](https://github.com/ID-Start-Winter22/chat-team-11/issues/26):
