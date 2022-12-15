@@ -246,16 +246,24 @@ Funktion, um den Intent zu triggern:
 
     Um die Rasa Abhängighkeiten zu installieren und die Server zum ersten Mal zu starten, wird das [provision.sh](https://github.com/ID-Start-Winter22/einfacherChatbot/blob/main/provision.sh) Skript aus dem Beispiel-Chatbot ["einfacherChatbot"](https://github.com/ID-Start-Winter22/einfacherChatbot) von [Michael Eggers](https://github.com/michaeleggers) ausgeführt und die Server-IP übergeben. Falls beim Kopieren der Files Ausführberechtigungen entfernt wurden, müssen diese vorher wieder hinzugefügt werden. Das gilt auch für alle kommenden Skripte, die hier vorgestellt werden.
     ```bash
-    chmod -x provision.sh 
+    #Add execution rights to file
+    chmod -x provision.sh
+
+    # Execute script provision.sh with our server-IP
     source provision.sh 34.251.35.212
     ```
 
-    Der Inhalt von chat-team-11/frontend wird in /var/www kopiert und die IP von index.html und scripts.js wird von localhost zu 34.251.35.212 geändert. Danach wird der HTML Server neu gestartet:
+    Da [provision.sh](https://github.com/ID-Start-Winter22/einfacherChatbot/blob/main/provision.sh) nur in index.html die IP Addresse von "localhost" auf die übergebene IP (34.251.35.212) ändert und dann das File in das html-Verzeichnis des Servers (/var/www/html/) kopiert, muss dies auch noch mit unseren weiteren Website-Ressourcen durchgeführt werden. Da wir alle in einem Ordner sammeln, ist das recht schnell erledigt. Danach wird der HTML Server neu gestartet:
     ```bash
+    #copy everything [*], including directorys [-r] to the apache2 server
     sudo cp -r * /var/www/html/
+
+    #replace 'localhost' in the 'index.html' and 'scripts.html' with our server-IP
     cd /var/www/html/
     sudo sed -i -e "s/localhost/34.251.35.212/g" index.html
     sudo sed -i -e "s/localhost/34.251.35.212/g" scripts.js
+
+    #restart html server
     sudo systemctl restart apache2
     ```
 
@@ -270,13 +278,39 @@ Funktion, um den Intent zu triggern:
 
     
 - Issue [Make a script, that automatically sets up the server after updating the branch](https://github.com/ID-Start-Winter22/chat-team-11/issues/26):
-  - **Problem:** TODO @Markus
+  - **Problem:** Die Befehlskette die im oben genannten Issue ausgeführt werden muss, ist recht lang und dementsprechend zeitaufwendig.
   - **Lösung:**
+    
+    **Serverupdate**
+
+    Um uns das Serverupdate bei einem Codeupdate zu erleichtern, wurde ein Shellscript geschrieben ([setup.sh](https://github.com/ID-Start-Winter22/chat-team-11/blob/develop/scripts/setup.sh)) das diese Aufgaben bei Ausführung automatisch erledigt. Hierbei wurde auch teilweise auf Code von [provision.sh](https://github.com/ID-Start-Winter22/einfacherChatbot/blob/main/provision.sh) zugegriffen. Im Endeffekt wurde der Code größtenteils schon in der Erklärung zu Issue #20 beschrieben. 2 Punkte sind aber noch erwähnenswert:
+
+    Anfangs werden die noch laufenden Rasa Server wieder heruntergefahren:
+    ```bash
+    #setup.sh
+
+    #shutdown the rasa and the rasa-action server
+    pkill screen
+    [...]
+    ```
+
+    Die Dateien werden nicht wie in [provision.sh](https://github.com/ID-Start-Winter22/einfacherChatbot/blob/main/provision.sh) schon im git Ordner geändert, sondern erst im html-Server. Das hat den Vorteil, dass bei einer Server IP-Änderung die Files direkt wieder aus dem Ordner verwendet und mit unten aufgeführten Kommandos verändert werden können.
+    ```bash
+    [...]
+    #replace 'localhost' in the 'index.html' and 'scripts.html' with our server-IP
+    cd /var/www/html/
+    sudo sed -i -e "s/localhost/34.251.35.212/g" index.html
+    sudo sed -i -e "s/localhost/34.251.35.212/g" scripts.js
+    [...]
+    ```
+    
+    **Serverneustart**
+    Damit nach einem Serverneustart der die Rasa Server wieder neu gestartet werden können
 
     TODO @Markus
 
 - Issue [Associate our AWS EC2 Instance with an elastic IP](https://github.com/ID-Start-Winter22/chat-team-11/issues/33):
-  - **Problem:** Die IP unserer AWS EC2 VM darf sich nicht verändern, da die IP im Code benutzt wird.
+  - **Problem:** Die IP unserer AWS EC2 VM darf sich nicht verändern, da die IP im Code benutzt wird. Zudem besteht das Problem, dass provision.sh
   - **Lösung:**
 
     TODO @Markus
