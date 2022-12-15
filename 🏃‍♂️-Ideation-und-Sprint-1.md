@@ -1,6 +1,8 @@
 # 🎨 Design
 
-Link zur Präsentation: ...
+- Link zur Design Präsentation: https://docs.google.com/presentation/d/1E51IrH_PNr595VNLLKGbY41COKqI6jCnKT3D5i1tYaQ/edit?usp=sharing
+
+- Link zu Miro: https://miro.com/app/board/uXjVP-pEp8g=/?moveToWidget=3458764540026710204&cot=14
 
 # 📣 Issues:
 
@@ -204,6 +206,36 @@ Funktion, um den Intent zu triggern:
       - action: utter_mood
       - intent: answer_bad_mood
       - action: utter_reaction_bad_mood
+    ```
+
+- Issue [Send platform plan to user](https://github.com/ID-Start-Winter22/chat-team-11/issues/43):
+  - **Problem:** Wenn der Nutzer sein Gleis nicht finden kann, soll Travy ihm helfen in dem er ein Gleisplan schickt.
+  - **Lösung:**
+
+    Neuer Intent (bisher nur auch Anfragen zum Münchner HBF):
+    ```yml
+    - intent: get_platform_plan
+      examples: |
+        - Kannst du mir den Gleisplan von München schicken?
+        - Kannst du mir den Gleisplan von München schicken?
+        - Wo finde ich meinen Gleis in München?
+        - ich finde meinen Gleis am Münchner HBF nicht!
+        - wie komme ich zu Gleis 10 am Münchner HBF?
+    ```
+    Bot Antwort:
+    ```yml
+    utter_platform_plan:
+    - text: "Hier ist der Gleisplan vom Münchner HBF:"
+      image: https://images.gutefrage.net/media/fragen/bilder/wo-befindet-sich-im-muenchener-hbf-das-gleis-10-fluegelbahnhof/0_big.jpg?v=1478258160000
+    ```
+    [Bild Quelle](https://images.gutefrage.net/media/fragen/bilder/wo-befindet-sich-im-muenchener-hbf-das-gleis-10-fluegelbahnhof/0_big.jpg?v=1478258160000)
+    
+    Rule um den Intent an die Response to binden:
+    ```yml
+    - rule: Send image of Munich platform plan
+    steps:
+    - intent: get_platform_plan
+    - action: utter_platform_plan
     ```
 
 - Issue [Make frontend responsive](https://github.com/ID-Start-Winter22/chat-team-11/issues/20):
