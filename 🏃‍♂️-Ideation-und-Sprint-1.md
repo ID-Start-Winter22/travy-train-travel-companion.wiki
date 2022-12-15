@@ -255,11 +255,11 @@ Funktion, um den Intent zu triggern:
     #Add execution rights to file
     chmod -x provision.sh
 
-    # Execute script provision.sh with our server-IP
+    #Execute script provision.sh with our server-IP
     source provision.sh $ELIP
     ```
 
-    Da [provision.sh](https://github.com/ID-Start-Winter22/einfacherChatbot/blob/main/provision.sh) nur in index.html die IP Addresse von "localhost" auf die übergebene IP (34.251.35.212) ändert und dann das File in das html-Verzeichnis des Servers (/var/www/html/) kopiert, muss dies auch noch mit unseren weiteren Website-Ressourcen durchgeführt werden. Da wir alle in einem Ordner sammeln, ist das recht schnell erledigt. Danach wird der HTML Server neu gestartet:
+    Da [provision.sh](https://github.com/ID-Start-Winter22/einfacherChatbot/blob/main/provision.sh) nur in index.html die IP Addresse von "localhost" auf die übergebene IP ändert und dann das File in das html-Verzeichnis des Servers (/var/www/html/) kopiert, muss dies auch noch mit unseren weiteren Website-Ressourcen durchgeführt werden. Da wir alle in einem Ordner sammeln, ist das recht schnell erledigt. Danach wird der HTML Server neu gestartet:
     ```bash
     #copy everything [*], including directorys [-r] to the apache2 server
     sudo cp -r * /var/www/html/
@@ -273,7 +273,8 @@ Funktion, um den Intent zu triggern:
     sudo systemctl restart apache2
     ```
 
-    Nun kann können der Rasa sowie der Rasa Action Server gestartet werden und der Bot ist aus dem Internet erreichbar. Wir nutzen die Flags '--log-file out.log' um die Log-Files zu speichern und '--debug' um noch mehr logs als nur Fehlermeldungen zu generieren. Das hat sich schon in der Fehlersuche als hilfreich herausgestellt.
+    Nun wird Rasa trainiert und mit dem Rasa Action Server gestartet. Der Bot ist jetzt aus dem Internet erreichbar. 
+    Wir nutzen die Flags '--log-file out.log' um die Log-Files zu speichern und '--debug' um noch mehr logs als nur Fehlermeldungen zu generieren. Das hat sich schon in der Fehlersuche als hilfreich herausgestellt.
     ```bash
     #train rasa + run the rasa and the rasa action server
     #the rasa server puts it's logs into /home/ubuntu/chat-team-11/rasa/out.log
@@ -291,9 +292,7 @@ Funktion, um den Intent zu triggern:
     
     **Serverupdate**
 
-    Um uns das Serverupdate bei einem Codeupdate zu erleichtern, wurde ein Shellscript geschrieben ([setup.sh](https://github.com/ID-Start-Winter22/chat-team-11/blob/develop/scripts/setup.sh)) das diese Aufgaben bei Ausführung automatisch erledigt. Hierbei wurde auch teilweise auf Code von [provision.sh](https://github.com/ID-Start-Winter22/einfacherChatbot/blob/main/provision.sh) zugegriffen. Im Endeffekt wurde der Code größtenteils schon in der Erklärung zu Issue #20 beschrieben. 3 Punkte sind aber noch erwähnenswert:
-
-    1. Environment Variables
+    Um uns das Serverupdate bei einem Codeupdate zu erleichtern, wurde ein Shellscript geschrieben ([setup.sh](https://github.com/ID-Start-Winter22/chat-team-11/blob/develop/scripts/setup.sh)) das diese Aufgaben bei Ausführung automatisch erledigt. Hierbei wurde auch teilweise auf Code von [provision.sh](https://github.com/ID-Start-Winter22/einfacherChatbot/blob/main/provision.sh) zugegriffen. Im Endeffekt wurde der Code größtenteils schon in der Erklärung zu Issue #20 beschrieben. 2 Punkte sind aber noch erwähnenswert:
 
     Anfangs werden die noch laufenden Rasa Server wieder heruntergefahren:
     ```bash
@@ -309,26 +308,27 @@ Funktion, um den Intent zu triggern:
     [...]
     #replace 'localhost' in the 'index.html' and 'scripts.html' with our server-IP
     cd /var/www/html/
-    sudo sed -i -e "s/localhost/34.251.35.212/g" index.html
-    sudo sed -i -e "s/localhost/34.251.35.212/g" scripts.js
+    sudo sed -i -e "s/localhost/$ELIP/g" index.html
+    sudo sed -i -e "s/localhost/$ELIP/g" scripts.js
     [...]
     ```
     
     **Serverneustart**
     Damit nach einem Serverneustart der die Rasa Server wieder neu gestartet werden kann, wurde das Skript [start_rasa.sh](https://github.com/ID-Start-Winter22/einfacherChatbot/blob/main/start_rasa.sh) so umgeschrieben, dass es von überall auf unserem Server ausführbar ist.
     ```bash
-    [...]
-    #replace 'localhost' in the 'index.html' and 'scripts.html' with our server-IP
-    cd /var/www/html/
-    sudo sed -i -e "s/localhost/34.251.35.212/g" index.html
-    sudo sed -i -e "s/localhost/34.251.35.212/g" scripts.js
-    [...]
+    #startup.sh - run the rasa and the rasa action server
+    #the rasa server puts it's logs into /home/ubuntu/chat-team-11/rasa/out.log
+
+    conda activate rasaenv
+    cd /home/ubuntu/chat-team-11/rasa/
+    screen -S rasa -d -m rasa run --cors "*" --enable-api --log-file out.log --debug
+    screen -S rasa-actions -d -m rasa run actions
     ```
 
-    TODO @Markus
-
 - Issue [Associate our AWS EC2 Instance with an elastic IP](https://github.com/ID-Start-Winter22/chat-team-11/issues/33):
-  - **Problem:** Die IP unserer AWS EC2 VM darf sich nicht verändern, da die IP im Code benutzt wird. Zudem besteht das Problem, dass provision.sh
+  - **Problem:** Die IP unserer AWS EC2 VM darf sich nicht verändern, da wir auf den Server verlinken möchten und bei Serverneustart ein IP wechsel zusätzlichen Arbeitsaufwand mit sich bringt.
   - **Lösung:**
+    Es wurde eine Elastic IP über AWS eingerichtet und mit unserer Instanz verbunden.
+    Weitere Infos dazu [hier](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html)
 
     TODO @Markus
