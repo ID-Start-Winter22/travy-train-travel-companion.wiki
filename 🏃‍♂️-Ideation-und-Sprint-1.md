@@ -230,11 +230,17 @@ Funktion, um den Intent zu triggern:
     | 5005 | Rasa Server | 
     | 5055 | Rasa Action Server |
 
-    Das Frontend ist unter folgender Adresse erreichbar: cma5.de/trainy
+    Vorab: In den folgenden Beispielen wird unsere Server-IP als Umgebungsvariable/Platzhalter $ELIP dargestellt um bei eventuellen Änderungen die Gültigkeit der Dokumentation zu gewährleisten. Im Code wird diese wie folgt importiert:
+    ```shell
+    #import our IP ($ELIP)
+    source ~/.env
+    ```
+
+    Das Frontend ist unter folgender Adresse erreichbar: [cma5.de/trainy](www.cma5.de/trainy)
 
     Das Backend ist über SSH erreichbar :
     ```shell
-    ssh -i "AmazonPeterServer.pem" ubuntu@ec2-34-251-35-212.eu-west-1.compute.amazonaws.com
+    ssh -i "AmazonPeterServer.pem" ubuntu@ec2-XX-XXX-XX-XXX.eu-west-1.compute.amazonaws.com
     ```
     Dabei ist es wichtig, das Kommando im Ordner in dem der Private Key "AmazonPeterServer.pem" liegt auszuführen.
     
@@ -250,7 +256,7 @@ Funktion, um den Intent zu triggern:
     chmod -x provision.sh
 
     # Execute script provision.sh with our server-IP
-    source provision.sh 34.251.35.212
+    source provision.sh $ELIP
     ```
 
     Da [provision.sh](https://github.com/ID-Start-Winter22/einfacherChatbot/blob/main/provision.sh) nur in index.html die IP Addresse von "localhost" auf die übergebene IP (34.251.35.212) ändert und dann das File in das html-Verzeichnis des Servers (/var/www/html/) kopiert, muss dies auch noch mit unseren weiteren Website-Ressourcen durchgeführt werden. Da wir alle in einem Ordner sammeln, ist das recht schnell erledigt. Danach wird der HTML Server neu gestartet:
@@ -260,8 +266,8 @@ Funktion, um den Intent zu triggern:
 
     #replace 'localhost' in the 'index.html' and 'scripts.html' with our server-IP
     cd /var/www/html/
-    sudo sed -i -e "s/localhost/34.251.35.212/g" index.html
-    sudo sed -i -e "s/localhost/34.251.35.212/g" scripts.js
+    sudo sed -i -e "s/localhost/$ELIP/g" index.html
+    sudo sed -i -e "s/localhost/$ELIP/g" scripts.js
 
     #restart html server
     sudo systemctl restart apache2
@@ -285,7 +291,9 @@ Funktion, um den Intent zu triggern:
     
     **Serverupdate**
 
-    Um uns das Serverupdate bei einem Codeupdate zu erleichtern, wurde ein Shellscript geschrieben ([setup.sh](https://github.com/ID-Start-Winter22/chat-team-11/blob/develop/scripts/setup.sh)) das diese Aufgaben bei Ausführung automatisch erledigt. Hierbei wurde auch teilweise auf Code von [provision.sh](https://github.com/ID-Start-Winter22/einfacherChatbot/blob/main/provision.sh) zugegriffen. Im Endeffekt wurde der Code größtenteils schon in der Erklärung zu Issue #20 beschrieben. 2 Punkte sind aber noch erwähnenswert:
+    Um uns das Serverupdate bei einem Codeupdate zu erleichtern, wurde ein Shellscript geschrieben ([setup.sh](https://github.com/ID-Start-Winter22/chat-team-11/blob/develop/scripts/setup.sh)) das diese Aufgaben bei Ausführung automatisch erledigt. Hierbei wurde auch teilweise auf Code von [provision.sh](https://github.com/ID-Start-Winter22/einfacherChatbot/blob/main/provision.sh) zugegriffen. Im Endeffekt wurde der Code größtenteils schon in der Erklärung zu Issue #20 beschrieben. 3 Punkte sind aber noch erwähnenswert:
+
+    1. Environment Variables
 
     Anfangs werden die noch laufenden Rasa Server wieder heruntergefahren:
     ```bash
