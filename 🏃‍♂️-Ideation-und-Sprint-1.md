@@ -267,8 +267,10 @@ Funktion, um den Intent zu triggern:
     sudo systemctl restart apache2
     ```
 
-    Nun kann können der Rasa sowie der Rasa Action Server gestartet werden und der Bot ist aus dem Internet erreichbar.
+    Nun kann können der Rasa sowie der Rasa Action Server gestartet werden und der Bot ist aus dem Internet erreichbar. Wir nutzen die Flags '--log-file out.log' um die Log-Files zu speichern und '--debug' um noch mehr logs als nur Fehlermeldungen zu generieren. Das hat sich schon in der Fehlersuche als hilfreich herausgestellt.
     ```bash
+    #train rasa + run the rasa and the rasa action server
+    #the rasa server puts it's logs into /home/ubuntu/chat-team-11/rasa/out.log
     cd ~/chat-team-11/rasa
     conda activate rasaenv
     rasa train
@@ -305,7 +307,15 @@ Funktion, um den Intent zu triggern:
     ```
     
     **Serverneustart**
-    Damit nach einem Serverneustart der die Rasa Server wieder neu gestartet werden können
+    Damit nach einem Serverneustart der die Rasa Server wieder neu gestartet werden kann, wurde das Skript [start_rasa.sh](https://github.com/ID-Start-Winter22/einfacherChatbot/blob/main/start_rasa.sh) so umgeschrieben, dass es von überall auf unserem Server ausführbar ist.
+    ```bash
+    [...]
+    #replace 'localhost' in the 'index.html' and 'scripts.html' with our server-IP
+    cd /var/www/html/
+    sudo sed -i -e "s/localhost/34.251.35.212/g" index.html
+    sudo sed -i -e "s/localhost/34.251.35.212/g" scripts.js
+    [...]
+    ```
 
     TODO @Markus
 
