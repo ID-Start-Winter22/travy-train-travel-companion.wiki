@@ -314,7 +314,7 @@ Funktion, um den Intent zu triggern:
     ```
     
     **Serverneustart**
-    Damit nach einem Serverneustart der die Rasa Server wieder neu gestartet werden kann, wurde das Skript [start_rasa.sh](https://github.com/ID-Start-Winter22/einfacherChatbot/blob/main/start_rasa.sh) so umgeschrieben, dass es von überall auf unserem Server ausführbar ist.
+    Um nach einem Serverneustart die Rasa Server schnell neu zu starten, wurde das Skript: [startup.sh](https://github.com/ID-Start-Winter22/chat-team-11/blob/develop/scripts/startup.sh) geschrieben. Es ist ein Überarbeitung von [start_rasa.sh](https://github.com/ID-Start-Winter22/einfacherChatbot/blob/main/start_rasa.sh) die von überall im Server gestartet werden kann und keine vorangegangenen Befehle braucht.
     ```bash
     #startup.sh - run the rasa and the rasa action server
     #the rasa server puts it's logs into /home/ubuntu/chat-team-11/rasa/out.log
@@ -330,5 +330,3 @@ Funktion, um den Intent zu triggern:
   - **Lösung:**
     Es wurde eine Elastic IP über AWS eingerichtet und mit unserer Instanz verbunden.
     Weitere Infos dazu [hier](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html)
-
-    TODO @Markus
