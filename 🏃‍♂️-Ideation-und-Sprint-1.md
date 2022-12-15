@@ -236,7 +236,7 @@ Funktion, um den Intent zu triggern:
     source ~/.env
     ```
 
-    Das Frontend ist unter folgender Adresse erreichbar: [cma5.de/travy](www.cma5.de/travy)
+    Das Frontend ist unter folgender Adresse erreichbar: [Travy](https://www.cma5.de/travy)
 
     Das Backend ist über SSH erreichbar :
     ```shell
