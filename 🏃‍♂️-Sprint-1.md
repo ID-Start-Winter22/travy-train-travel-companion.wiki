@@ -4,7 +4,7 @@
 
 - Link zu Miro: https://miro.com/app/board/uXjVP-pEp8g=/?moveToWidget=3458764540026710204&cot=14
 
-# 📣 Issues:
+# 📣 Issues
 
 - Issue [Save initial train data](https://github.com/ID-Start-Winter22/chat-team-11/issues/5):
   - **Problem:** Wenn ein Nutzer dem Chatbot seinen Zug mitteilt, müssen die Zugdaten zusammen mit der conversation-id gespeichert werden.
