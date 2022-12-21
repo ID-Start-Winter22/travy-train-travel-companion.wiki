@@ -39,7 +39,7 @@ rasa run actions
 ---
 
 # 🚆 Running the train API monitoring server
-### 1. navigate into the [train-monitoring](https://github.com/ID-Start-Winter22/chat-team-11/tree/main/train-monitoring] folder:
+### 1. navigate into the [train-monitoring](https://github.com/ID-Start-Winter22/chat-team-11/tree/main/train-monitoring) folder:
 ```
 cd train-monitoring/
 ```
