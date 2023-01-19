@@ -9,25 +9,6 @@ Link zu unserer Präsentation: https://docs.google.com/presentation/d/1qgQ9b2sS4
   - **Problem:** Um Travys digitales Zuhause besser zu gestalten, sollte man seine fiktive Geschichte auf der Website lesen können.
   - **Lösung:** Hinzufügen eines Buttons zu der "Über Travy" Sektion, mit dem der/die Nutzer/in die fiktive Geschichte von Travy togglen kann.
 
-- Issue [Get info about Train Stations](https://github.com/ID-Start-Winter22/chat-team-11/issues/53):
-  - **Problem:** Der/die Nutzer/in soll Travy fragen können welche Stationen der Zug abfährt (hauptsächlich um Demos zu erleichterns bei denen Nutzer/innen so tuen als würden sie einen Zug fahren aber die Stationen nicht wissen)
-  - **Lösung:** Intents und Examples für die Abfrage von Stationen und eine dazugehörige Custom Action welche die Stationen ausliest und sie dem Nutzer schickt:
-    ```yml
-    - intent: which_train_stations
-      examples: |
-        - Welche Haltestellen gibt es?
-        - Wo hält der Zug?
-        - An welchen Stationen hält der Zug?
-        - Welche Stationen gibt es?
-    ```
-    ```yml
-    - rule: List all the train Stations
-      steps:
-        - intent: which_train_stations
-        - action: action_return_stations
-    ```
-    Link zur Custom Action: [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/84c07895173eae181a55f6c0829775a557ffeafd/rasa/actions/actions.py#L90-L105)
-
 - Issue [Fix time](https://github.com/ID-Start-Winter22/chat-team-11/issues/57):
   - **Problem:** Die API gibt alle Zeiten um eine Stunde zu früh an.
   - **Lösung:** Anrechnung von einer Stunde an alle Zeiten, die von der API returned werden.
@@ -47,14 +28,15 @@ Link zu unserer Präsentation: https://docs.google.com/presentation/d/1qgQ9b2sS4
        - gibt für die Ankunfts- und Abfahrtstation die gleiche Station an
        - schreibt nur "Frankfurt" obwohl es "Frankfurt(Fern) Flughafen" und "Frankfurt(Main) Hauptbahnhof" gibt (Travy fragt in diesem Fall nach welche Station gemeint ist)
 
-- Issue [Begin implementation of the train-monitoring system](https://github.com/ID-Start-Winter22/chat-team-11/issues/12):
-  - **Problem:** Wir brauchen ein System was alle n Minuten überprüft, ob sich die Zugdaten der Chatbotnutzer geändert haben.
-  - **Lösung:**
+- Issue [Get info about Train Stations](https://github.com/ID-Start-Winter22/chat-team-11/issues/53):
+  - **Problem:** Der/die Nutzer/in soll Travy fragen können welche Stationen der Zug abfährt (hauptsächlich um Demos zu erleichterns bei denen Nutzer/innen so tuen als würden sie einen Zug fahren aber die Stationen nicht wissen)
+  - **Lösung:** Intents und NLU Examples für die Abfrage von Stationen und eine dazugehörige Custom Action welche die Stationen ausliest und sie dem Nutzer schickt:
+    Der Intent ist [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/84c07895173eae181a55f6c0829775a557ffeafd/rasa/data/nlu.yml#L123-L128) zu finden.
+    Link zur Custom Action: [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/84c07895173eae181a55f6c0829775a557ffeafd/rasa/actions/actions.py#L90-L105)
 
-- Issue [Fix train search for all train types](https://github.com/ID-Start-Winter22/chat-team-11/issues/13):
-  - **Problem:** Für manche Zugarten (z.B. RB) gibt die API entweder gar nichts, Busse mit ähnlichen IDs oder Züge in anderen Ländern zurück.
-  - **Lösung:** noch keine
+- Issue [Create intents and answers for single train informations](https://github.com/ID-Start-Winter22/chat-team-11/issues/47):
+  - **Problem:** Der Nutzer soll Travy während der Reise nach spezifischen, einzelnen Zuginformationen fragen können (den Gleis und die Zeitn).
+  - **Lösung:** Implementierung von Intents, NLU Examples und drei Custom Actions, die die Zugdatena auslesen und sie dem Nutzer schicken.
+    Die Intents sind [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/84c07895173eae181a55f6c0829775a557ffeafd/rasa/data/nlu.yml#L130-L158) zu finden,
+    Die Actions sind [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/84c07895173eae181a55f6c0829775a557ffeafd/rasa/actions/actions.py#L306-L353) zu finden.
 
-- Issue [Begin implementation of the train-monitoring system](https://github.com/ID-Start-Winter22/chat-team-11/issues/12):
-  - **Problem:** Wir brauchen ein System was alle n Minuten überprüft, ob sich die Zugdaten der Chatbotnutzer geändert haben.
-  - **Lösung:**
