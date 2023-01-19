@@ -38,3 +38,13 @@ Link zu unserer Präsentation: https://docs.google.com/presentation/d/1qgQ9b2sS4
   - **Lösung:** Implementierung von Intents, NLU Examples und drei Custom Actions, die die Zugdatena auslesen und sie dem Nutzer schicken.
     Die Intents sind [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/84c07895173eae181a55f6c0829775a557ffeafd/rasa/data/nlu.yml#L130-L158) zu finden,
     Die Actions sind [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/84c07895173eae181a55f6c0829775a557ffeafd/rasa/actions/actions.py#L306-L353) zu finden.
+
+- Issue [Implement solutions to the problems found in the user-tests.](https://github.com/ID-Start-Winter22/chat-team-11/issues/60):
+  - **Problem:** Der Nutzer Tests haben folgende Probleme aufgezeigt:
+    1. Travy kann simple Informationen aus langen Texten schlecht extrahieren.
+    2. Travy kann mit viel Chit-Chat und Umgangssprache nicht umgehen.
+    3. Travys Persönlichkeit ist formeller und nüchterner als beabsichtigt.
+  - **Lösung:**
+    1. ...
+    2. ...
+    3. ...
