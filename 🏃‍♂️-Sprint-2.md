@@ -40,3 +40,87 @@ Link zu unserer Präsentation: https://docs.google.com/presentation/d/1qgQ9b2sS4
     Die Intents sind [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/84c07895173eae181a55f6c0829775a557ffeafd/rasa/data/nlu.yml#L130-L158) zu finden,
     Die Actions sind [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/84c07895173eae181a55f6c0829775a557ffeafd/rasa/actions/actions.py#L306-L353) zu finden.
 
+# 📣 Issues
+
+- Issue [Implement "from station - to station" routing](https://github.com/ID-Start-Winter22/chat-team-11/issues/46):
+  - **Problem:** Als Nutzer möchte ich Travy mitteilen an welcher Station ich ein und aussteigen kann.
+  - **Lösung:**
+    Die Stationsinformationen werden aus der API Response in die UserData.json Datei abgespeichert. Mit einer Action wird Ein- und Ausstieg erfragt und daraus resultierend eine Ausgabe erzeugt.    
+    Funktion um JSON Daten abzuspeichern:
+    ```python
+    "Hier ine bisschen Python code"
+    ```
+    Den Hauptcode findet man hier: [hier](https://github.com/ID-Start-Winter22/chat-team-11/commit/24154a6bba9ab12c09755376dc811253e9f3b995)
+    Im nachhinein wurden noch Fixes implementiert, die im Folgenden beschrieben werden.
+
+- Issue [Fix Time Output](https://github.com/ID-Start-Winter22/chat-team-11/issues/11):
+  - **Problem:** Falls der Nutzer Zuginformationen vergisst, wollen wir die Möglichkeit geben, diese einzeln zu erfragen. 
+  - **Lösung:**
+    Es wurden Intents hinzugefügt, die diese Aufgaben bewerkstelligen.
+    ```python
+    class ActionGivePlatform(Action):
+        def name(self) -> Text:
+            return "action_give_platform"
+
+        def run(self, dispatcher, tracker, domain):
+            train_data = load_json("../data/user_data.json")
+
+            if tracker.sender_id not in train_data:
+                response_message = "Bitte sag mir zuerst welchen Zug du nimmst!"
+            else:
+                response_message = f"Dein Zug fährt bei Gleis **{train_data[tracker.sender_id]['platform']}** ab."
+
+            dispatcher.utter_message(response_message)
+            return []
+
+
+
+    class ActionGiveArrivalTime(Action):
+        def name(self) -> Text:
+            return "action_give_arrival_time"
+
+        def run(self, dispatcher, tracker, domain):
+            train_data = load_json("../data/user_data.json")
+
+            if tracker.sender_id not in train_data:
+                response_message = "Bitte sag mir zuerst welchen Zug du nimmst!"
+            else:
+                response_message = f"Dein Zug kommt {prettify_time(train_data[tracker.sender_id]['actualArrivalTime'])} an."
+
+            dispatcher.utter_message(response_message)
+            return []
+
+
+
+    class ActionGiveDepartureTime(Action):
+        def name(self) -> Text:
+            return "action_give_departure_time"
+
+        def run(self, dispatcher, tracker, domain):
+            train_data = load_json("../data/user_data.json")
+
+            if tracker.sender_id not in train_data:
+                response_message = "Bitte sag mir zuerst welchen Zug du nimmst!"
+            else:
+                response_message = f"Dein Zug fährt {prettify_time(train_data[tracker.sender_id]['actualDepartureTime'])} ab."
+
+            dispatcher.utter_message(response_message)
+            return []
+    ```
+
+    Den ganzen Code findet man hier: [hier] (https://github.com/ID-Start-Winter22/chat-team-11/commit/b9f308dd2f2d2b000513292711dd315706987dff)
+
+- Issue [Update frontend with a project and feature description](https://github.com/ID-Start-Winter22/chat-team-11/issues/48):
+  - **Problem:** Als Nutzer möchte ich mehr über Travy auf der Webseite erfahren.
+  - **Lösung:**
+    Wir haben Bilder von uns, eine About-Section und die Travy Story eingefügt.  
+    Zu finden ist der Code in der index.html oder deployed: [hier](https://cma5.de/travy)
+
+- Issue [Get info about Train Stations](https://github.com/ID-Start-Winter22/chat-team-11/issues/53):
+  - **Problem:** Als Nutzer möchte ich wissen, welche Stationen es auf meiner Strecke gibt.
+  - **Lösung:**
+    Es wurde sowohl eine Action, als auch Action Optionen in der FormValidationAction implementiert.
+    Diese extrahiert aus der userdata.json die existierenden Stationen und gibt sich als message aus.
+    So kann man, nachdem man eine Zugnummer eingegeben hat jederzeit erfragen, welche Stationen es auf der Strecke gibt. Dies hilft auch bei der Auswahl der Ein- und Ausstiegsstationen.
+    In folgendem Commit wurde das ganze implementiert: [hier](https://github.com/ID-Start-Winter22/chat-team-11/commit/24154a6bba9ab12c09755376dc811253e9f3b995)
+
