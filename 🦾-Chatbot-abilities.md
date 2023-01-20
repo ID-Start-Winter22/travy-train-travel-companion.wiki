@@ -1,3 +1,5 @@
+### ! outdated !
+
 # ❗ Intents:
 | intent | explanation | example
 | :------------- | :------------- | :------------- |
