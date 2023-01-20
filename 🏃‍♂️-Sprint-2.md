@@ -45,6 +45,6 @@ Link zu unserer Präsentation: https://docs.google.com/presentation/d/1qgQ9b2sS4
     2. Travy kann mit viel Chit-Chat und Umgangssprache nicht umgehen.
     3. Travys Persönlichkeit ist formeller und nüchterner als beabsichtigt.
   - **Lösung:**
-    1. ...
-    2. ...
-    3. ...
+    1. längere NLU examples, [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/9f1bd001494ef34032c6dd5308d5b59e096bc14d/rasa/data/nlu.yml#L23-L30), [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/9f1bd001494ef34032c6dd5308d5b59e096bc14d/rasa/data/nlu.yml#L122) und [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/9f1bd001494ef34032c6dd5308d5b59e096bc14d/rasa/data/nlu.yml#L153-L154) zufinden
+    2. mehr NLU Examples für Chit-Chat und Umgangssprache, [z.B. hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/9f1bd001494ef34032c6dd5308d5b59e096bc14d/rasa/data/nlu.yml#L120), [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/9f1bd001494ef34032c6dd5308d5b59e096bc14d/rasa/data/nlu.yml#L137-L143) und [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/9f1bd001494ef34032c6dd5308d5b59e096bc14d/rasa/data/nlu.yml#L152-L156) zufinden
+    3. Änderung von ein paar Antworten, [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/9f1bd001494ef34032c6dd5308d5b59e096bc14d/rasa/actions/actions.py#L57), [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/9f1bd001494ef34032c6dd5308d5b59e096bc14d/rasa/domain.yml#L133), [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/9f1bd001494ef34032c6dd5308d5b59e096bc14d/rasa/domain.yml#L156) und [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/9f1bd001494ef34032c6dd5308d5b59e096bc14d/rasa/domain.yml#L101) zufinden
