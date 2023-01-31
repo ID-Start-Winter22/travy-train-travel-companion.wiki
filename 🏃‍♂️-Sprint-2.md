@@ -34,7 +34,7 @@ Link zu unserer Präsentation: https://docs.google.com/presentation/d/1qgQ9b2sS4
     Link zur Custom Action: [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/84c07895173eae181a55f6c0829775a557ffeafd/rasa/actions/actions.py#L90-L105)
 
 - Issue [Create intents and answers for single train informations](https://github.com/ID-Start-Winter22/chat-team-11/issues/47):
-  - **Problem:** Der Nutzer soll Travy während der Reise nach spezifischen, einzelnen Zuginformationen fragen können (den Gleis und die Zeitn).
+  - **Problem:** Der Nutzer soll Travy während der Reise nach spezifischen, einzelnen Zuginformationen fragen können (das Gleis und die Zeiten).
   - **Lösung:** Implementierung von Intents, NLU Examples und drei Custom Actions, die die Zugdatena auslesen und sie dem Nutzer schicken.
     Die Intents sind [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/84c07895173eae181a55f6c0829775a557ffeafd/rasa/data/nlu.yml#L130-L158) zu finden,
     Die Actions sind [hier](https://github.com/ID-Start-Winter22/chat-team-11/blob/84c07895173eae181a55f6c0829775a557ffeafd/rasa/actions/actions.py#L306-L353) zu finden.
